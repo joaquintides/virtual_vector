@@ -531,7 +531,7 @@ public:
   const T* data() const noexcept { return boost::to_address(data_ptr()); }
 
   template<typename... Args>
-  reference emplace_back(Args&&... args)
+  BOOST_FORCEINLINE reference emplace_back(Args&&... args)
   {
     const auto s = size_;
     if(s == capacity()) reserve_for_insertion(1);
@@ -542,8 +542,8 @@ public:
     return *p;
   }
 
-  void push_back(const T& v) { emplace_back(v); }
-  void push_back(T&& v) { emplace_back(std::move(v)); }
+  BOOST_FORCEINLINE void push_back(const T& v) { emplace_back(v); }
+  BOOST_FORCEINLINE void push_back(T&& v) { emplace_back(std::move(v)); }
 
 #if !defined(BOOST_CONTAINER_VIRTUAL_VECTOR_NO_RANGES)
   template<virtual_vector_detail::container_compatible_range<T> R>
@@ -555,7 +555,7 @@ public:
   }
 #endif
 
-  void pop_back()
+  BOOST_FORCEINLINE void pop_back()
   {
     BOOST_ASSERT(!empty());
     --size_;
