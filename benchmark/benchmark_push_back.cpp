@@ -70,8 +70,8 @@ void make_cold(void* p, std::size_t n)
   const auto last = first + n;
   const auto b = ((first + page - 1) / page) * page;
   const auto e = (last / page) * page;
-  if(b < e && madvise(
-    reinterpret_cast<void*>(b), e - b, MADV_DONTNEED) != 0) {
+  if(b < e && mmap(reinterpret_cast<void*>(b), e - b, PROT_READ | PROT_WRITE,
+                   MAP_FIXED | MAP_PRIVATE | MAP_ANON, -1, 0) == MAP_FAILED) {
     std::abort();
   }
 #elif defined(BOOST_CONTAINER_VIRTUAL_ALLOCATOR_WINDOWS)
