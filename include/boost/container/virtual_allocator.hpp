@@ -228,7 +228,8 @@ public:
     new_allocator<T>{}.deallocate(p, n);
   }
 
-  BOOST_CONTAINER_NODISCARD static reservation_handle reserve(size_type n)
+  BOOST_CONTAINER_NODISCARD BOOST_NOINLINE 
+  static reservation_handle reserve(size_type n)
   {
     if(n == 0) return {};
     if(n > max_reservation_size()) {
@@ -249,7 +250,7 @@ public:
   static size_type size(const reservation_handle& h) noexcept
   { return h.size; }
 
-  BOOST_CONTAINER_NODISCARD
+  BOOST_CONTAINER_NODISCARD BOOST_NOINLINE 
   static reservation_handle resize(
     reservation_handle h, size_type n, size_type m)
   {
@@ -278,7 +279,7 @@ public:
     return h;
   }
 
-  static void release(reservation_handle h, size_type n)
+  BOOST_NOINLINE static void release(reservation_handle h, size_type n)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     if(h) {
