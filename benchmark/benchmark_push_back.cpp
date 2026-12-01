@@ -70,10 +70,18 @@ void make_cold(void* p, std::size_t n)
   const auto last = first + n;
   const auto b = ((first + page - 1) / page) * page;
   const auto e = (last / page) * page;
-  if(b < e && mmap(reinterpret_cast<void*>(b), e - b, PROT_READ | PROT_WRITE,
-                   MAP_FIXED | MAP_PRIVATE | MAP_ANON, -1, 0) == MAP_FAILED) {
+#if defined(__APPLE__) && defined(__MACH__)
+  if(b < e && mmap(
+    reinterpret_cast<void*>(b), e - b, PROT_READ | PROT_WRITE,
+    MAP_FIXED | MAP_PRIVATE | MAP_ANON, -1, 0) == MAP_FAILED) {
     std::abort();
   }
+#else
+  if(b < e && madvise(
+    reinterpret_cast<void*>(b), e - b, MADV_DONTNEED) != 0) {
+    std::abort();
+  }
+#endif
 #elif defined(BOOST_CONTAINER_VIRTUAL_ALLOCATOR_WINDOWS)
   SYSTEM_INFO si;
   GetSystemInfo(&si);
@@ -217,16 +225,18 @@ void row(std::size_t n, std::size_t tries, Stat stat)
     }
   }
   auto m1 = stat(s1), m2 = stat(s2);
-  std::cout << n << ";" << m1 << ";" << m2 << ";" << m2 / m1 << "\n";
+  std::cout << n << ";" << m1 << ";" << m2 << ";" << m2 / m1 << std::endl;
 }
 
 template<template<typename...> class Op, typename T, typename Stat>
-void table(const char* label, std::size_t tries, Stat stat)
+void table(const char* label, Stat stat)
 {
   std::cout << label << "\n";
   std::cout << "n; std::vector; virtual_vector; vrt/std\n";
+  std::size_t tries = 41;
   for(const std::size_t n: {10'000, 100'000, 1'000'000, 10'000'000}) {
     row<Op, T>(n, tries, stat);
+    tries -= 10;
   }
 }
 
@@ -237,13 +247,12 @@ void benchmark()
 
   std::cout << "value_type = " 
             << boost::typeindex::type_id<T>().pretty_name() << "\n";
-  table<cold_growth,  T>("cold growth",  tries, median);
-  table<warm_growth,  T>("warm growth",  tries, median);
-  table<cold_reserve, T>("cold reserve", tries, median);
-  table<warm_reserve, T>("warm reserve", tries, median);
+  table<cold_growth,  T>("cold growth",  median);
+  table<warm_growth,  T>("warm growth",  median);
+  table<cold_reserve, T>("cold reserve", median);
+  table<warm_reserve, T>("warm reserve", median);
 
-  table<cold_growth_max_latency, T>(
-    "cold growth, max latency", tries, minimum);
+  table<cold_growth_max_latency, T>("cold growth, max latency", minimum);
 
   std::cout << "\n";
 }
