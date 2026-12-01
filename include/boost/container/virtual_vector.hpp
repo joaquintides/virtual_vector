@@ -323,7 +323,7 @@ public:
     const VirtualAllocator& al_ = VirtualAllocator()):
     virtual_vector{mc, il.begin(), il.end(), al_}{}
 
-  ~virtual_vector() { reset(); }
+  BOOST_FORCEINLINE ~virtual_vector() { reset(); }
 
 #if defined(BOOST_MSVC)
 #pragma warning(push)
@@ -718,7 +718,7 @@ private:
     x.make_empty();
   }
 
-  void reset() noexcept
+  BOOST_FORCEINLINE void reset() noexcept
   {
     clear();
     al().release(h_, max_capacity_);

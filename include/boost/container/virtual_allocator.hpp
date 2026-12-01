@@ -278,7 +278,7 @@ public:
     return h;
   }
 
-  static void release(const reservation_handle& h, size_type n)
+  static void release(reservation_handle h, size_type n)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     if(h) {
