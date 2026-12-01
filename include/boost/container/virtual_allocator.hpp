@@ -228,7 +228,7 @@ public:
     new_allocator<T>{}.deallocate(p, n);
   }
 
-  BOOST_CONTAINER_NODISCARD reservation_handle reserve(size_type n)
+  BOOST_CONTAINER_NODISCARD static reservation_handle reserve(size_type n)
   {
     if(n == 0) return {};
     if(n > max_reservation_size()) {
@@ -242,13 +242,16 @@ public:
   }
 
   BOOST_CONTAINER_NODISCARD 
-  pointer data(const reservation_handle& h) const noexcept { return h.data; }
+  static pointer data(const reservation_handle& h) noexcept 
+  { return h.data; }
 
   BOOST_CONTAINER_NODISCARD
-  size_type size(const reservation_handle& h) const noexcept { return h.size; }
+  static size_type size(const reservation_handle& h) noexcept
+  { return h.size; }
 
   BOOST_CONTAINER_NODISCARD
-  reservation_handle resize(reservation_handle h, size_type n, size_type m)
+  static reservation_handle resize(
+    reservation_handle h, size_type n, size_type m)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     BOOST_ASSERT(m <= n);
@@ -275,7 +278,7 @@ public:
     return h;
   }
 
-  void release(const reservation_handle& h, size_type n)
+  static void release(const reservation_handle& h, size_type n)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     if(h) {
