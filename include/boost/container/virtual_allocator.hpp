@@ -210,7 +210,8 @@ public:
     explicit reservation_handle(pointer data_) noexcept: data{data_} {}
 
     pointer   data = nullptr;
-    size_type size = 0;
+    pointer   end = data;
+    //size_type size = 0;
   };
 
   virtual_allocator() = default;
@@ -245,18 +246,21 @@ public:
   pointer data(const reservation_handle& h) const noexcept { return h.data; }
 
   BOOST_CONTAINER_NODISCARD
-  size_type size(const reservation_handle& h) const noexcept { return h.size; }
+  //size_type size(const reservation_handle& h) const noexcept { return h.size; }
+  size_type size(const reservation_handle& h) const noexcept { return h.end - h.data; }
 
   BOOST_CONTAINER_NODISCARD
   reservation_handle resize(reservation_handle h, size_type n, size_type m)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     BOOST_ASSERT(m <= n);
-    if(m != h.size) {
+    //if(m != h.size) {
+    if(m != h.end - h.data) {
       const auto  page = virtual_allocator_detail::page_size();
       char* const base = reinterpret_cast<char*>(h.data);
       const auto  uprounded_size = 
-        virtual_allocator_detail::round_up(h.size * sizeof(T), page);
+        //virtual_allocator_detail::round_up(h.size * sizeof(T), page);
+        virtual_allocator_detail::round_up((h.end - h.data) * sizeof(T), page);
       const auto  new_uprounded_size =
         virtual_allocator_detail::round_up(m * sizeof(T), page);
 
@@ -270,7 +274,8 @@ public:
         virtual_allocator_detail::decommit(
           base + new_uprounded_size, uprounded_size - new_uprounded_size);
       }
-      h.size = m? (std::min)(n, new_uprounded_size / sizeof(T)): 0;
+      //h.size = m? (std::min)(n, new_uprounded_size / sizeof(T)): 0;
+      h.end = h.data + (m? (std::min)(n, new_uprounded_size / sizeof(T)): 0);
     }
     return h;
   }
