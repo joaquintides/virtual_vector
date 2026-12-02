@@ -79,7 +79,7 @@ In what follows,
  - `X` denotes a virtual allocator class for type `T`,
  - `XX` denotes the type `std::allocator_traits<X>`,
  - `a` denotes an lvalue of type `X`,
- - `a1` denotes of (possibly `const`) type `X`,
+ - `a1` denotes a value of (possibly `const`) type `X`,
  - `n` and `m` denote values of type `XX​::​size_type`,
  - `h` denotes a value of type `X::reservation_handle`.
 
