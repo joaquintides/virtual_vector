@@ -69,9 +69,9 @@ incrementally as elements are inserted.
 _Virtual allocators_ are class-type objects modelling
 [Allocator](https://en.cppreference.com/cpp/named_req/Allocator) and providing
 extra capabilities for the creation, resizing and destruction of _memory reservations_.
-A memory reservation is characterized by its _base address_, _size_ and 
-_maximum size_. The range [_base address_, _base address_ + _size_) is suitable
-for the construction of objects in it.
+A memory reservation for a type `T` is characterized by its _base address_, _size_ and 
+_maximum size_, where _base address_ points to an array of _size_ T suitable for 
+the construction of their elements.
 
 In what follows, 
 
@@ -114,18 +114,20 @@ _Throws_: Nothing.
 `a.resize(h, n, m)`
 
 _Result_: `X::reservation_handle`<br/>
-_Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`. `m <= n`. <br/>
+_Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`,
+or zero if `h` is default-constructed. `m <= n`. <br/>
 _Effects_: Allocates or deallocates memory so that the size of the memory reservation is at least `m` 
 (or exactly `m` if `m == 0`) and not greater than `n`. If the size changes, preexisting handles to the memory reservation
-become invalud. The memory reservation's base address does not change.<br/>
+become invalid. The memory reservation's base address does not change.<br/>
 _Returns_: A reservation handle describing the modified memory reservation.<br/>
-_Throws_: `resize` may throw an appropriate exception if `m` is greater than the memory reservation's original size,
+_Throws_: `resize` may throw an appropriate exception if `m` is greater than the memory reservation's size before the call,
 and throws nothing otherwise. If an exception is thrown, the memory reservation is not modified.<br/>
 
 `a.release(h, n)`
 
 _Result_:  (not used)<br/>
-_Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`. <br/>
+_Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`,
+or zero if `h` is default-constructed. <br/>
 _Effects_: Deallocates all the memory and additional internal resources associated with the memory reservation.
 If `n > 0`, handles to the memory reservation become invalid.<br/>
 _Throws_: Nothing.<br/>
