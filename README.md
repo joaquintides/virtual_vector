@@ -1,7 +1,7 @@
 # Virtual vector
 
 > [!NOTE]
-> `boost::container::vector` is not an official part of Boost.Container. It will we proposed for inclusion through a formal review process.
+> `boost::container::virtual_vector` is not an official part of Boost.Container. It will we proposed for inclusion through a formal review process.
 
 [![CI](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml)
 [![BSL 1.0](https://img.shields.io/badge/license-BSL_1.0-blue.svg)](https://www.boost.org/users/license.html) <img alt="C++11 required" src="https://img.shields.io/badge/standard-C%2b%2b11-blue.svg"> <img alt="Header-only library" src="https://img.shields.io/badge/build-header--only-blue.svg">
@@ -70,8 +70,8 @@ _Virtual allocators_ are class-type objects modelling
 [Allocator](https://en.cppreference.com/cpp/named_req/Allocator) and providing
 extra capabilities for the creation, resizing and destruction of _memory reservations_.
 A memory reservation for a type `T` is characterized by its _base address_, _size_ and 
-_maximum size_, where _base address_ points to an array of _size_ T suitable for 
-the construction of their elements.
+_maximum size_, where _base address_ points to contiguous storage suitable for
+constructing up to _size_ objects of type T.
 
 In what follows, 
 
@@ -117,7 +117,8 @@ _Result_: `X::reservation_handle`<br/>
 _Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`,
 or zero if `h` is default-constructed. `m <= n`. <br/>
 _Effects_: Allocates or deallocates memory so that the size of the memory reservation is at least `m` 
-(or exactly `m` if `m == 0`) and not greater than `n`. If the size changes, preexisting handles to the memory reservation
+(or exactly `m` if `m == 0`) and not greater than `n`. If `m` is less than or equal to the current size, the size 
+does not increase. If the size changes, preexisting handles to the memory reservation
 become invalid. The memory reservation's base address does not change.<br/>
 _Returns_: A reservation handle describing the modified memory reservation.<br/>
 _Throws_: `resize` may throw an appropriate exception if `m` is greater than the memory reservation's size before the call,
