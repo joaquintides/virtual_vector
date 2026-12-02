@@ -79,6 +79,7 @@ In what follows,
  - `X` denotes a virtual allocator class for type `T`,
  - `XX` denotes the type `std::allocator_traits<X>`,
  - `a` denotes an lvalue of type `X`,
+ - `a1` denotes of (possibly `const`) type `X`,
  - `n` and `m` denote values of type `XX​::​size_type`,
  - `h` denotes a value of type `X::reservation_handle`.
 
@@ -97,14 +98,14 @@ _Effects_: A memory reservation is created with initial size zero and maximum si
 _Returns_: A reservation handle describing the memory reservation.<br/>
 _Throws_: `reserve` may throw an appropriate exception if `n > 0`, and throws nothing otherwise.<br/>
 
-`a.data(h)`
+`a1.data(h)`
 
 _Result_: `XX::pointer`<br/>
 _Preconditions_: `h` is valid.<br/>
 _Returns_: The base address of the memory reservation described by `h`.<br/>
 _Throws_: Nothing.
 
-`a.size(h)`
+`a1.size(h)`
 
 _Result_: `XX::size_type`<br/>
 _Preconditions_: `h` is valid.<br/>
