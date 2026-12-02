@@ -68,7 +68,7 @@ incrementally as elements are inserted.
 
 _Virtual allocators_ are class-type objects modelling
 [Allocator](https://en.cppreference.com/cpp/named_req/Allocator) and providing
-extra capabilities for the creation, handling and destruction of _memory reservations_.
+extra capabilities for the creation, resizing and destruction of _memory reservations_.
 A memory reservation is characterized by its _base address_, _size_ and 
 _maximum size_. The range [_base address_, _base address_ + _size_) is suitable
 for the construction of objects in it.
@@ -77,9 +77,10 @@ In what follows,
 
  - `T` denotes any _cv_-unqualified object type,
  - `X` denotes a virtual allocator class for type `T`,
- - `XX` denotes the type `std::allocator_traits<X>`.
+ - `XX` denotes the type `std::allocator_traits<X>`,
  - `a` denotes an lvalue of type `X`,
- - `n` and `m` denote values of type `XX​::​size_type`.
+ - `n` and `m` denote values of type `XX​::​size_type`,
+ - `h` denotes a value of type `X::reservation_handle`.
 
 `typename X::reservation_handle`
 
@@ -87,16 +88,14 @@ _Result_: A copyable and default-constructible type describing a memory reservat
 _Remarks_: Reservation handles become invalid when the memory reservation they
 describe is modified. A copy of a valid reservation handle is valid and describes the
 same memory reservation. A default-constructed reservation handle is always valid and describes
-a void memory reservation with a fixed based address (in the context of `X`)
-and size and maximum size equal to zero.
+an empty memory reservation with size and maximum size equal to zero.
 
 `a.reserve(n)`
 
 _Result_: `X::reservation_handle`<br/>
 _Effects_: A memory reservation is created with initial size zero and maximum size `n`.<br/>
 _Returns_: A reservation handle describing the memory reservation.<br/>
-_Throws_: `reserve` may throw an appropriate exception.<br/>
-_Remarks_: If `n == 0`, no exception is thrown and a default-constructed reservation handle is returned.
+_Throws_: `reserve` may throw an appropriate exception if `n > 0`, and throws nothing otherwise.<br/>
 
 `a.data(h)`
 
@@ -117,7 +116,8 @@ _Throws_: Nothing.
 _Result_: `X::reservation_handle`<br/>
 _Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`. `m <= n`. <br/>
 _Effects_: Allocates or deallocates memory so that the size of the memory reservation is at least `m` 
-(or exactly `m` if `m == 0`  or `m == n`). The memory reservation's base address does not change.<br/>
+(or exactly `m` if `m == 0`) and not greater than `n`. If the size changes, preexisting handles to the memory reservation
+become invalud. The memory reservation's base address does not change.<br/>
 _Returns_: A reservation handle describing the modified memory reservation.<br/>
 _Throws_: `resize` may throw an appropriate exception if `m` is greater than the memory reservation's original size,
 and throws nothing otherwise. If an exception is thrown, the memory reservation is not modified.<br/>
@@ -126,5 +126,6 @@ and throws nothing otherwise. If an exception is thrown, the memory reservation 
 
 _Result_:  (not used)<br/>
 _Preconditions_: `h` is valid. `n` is the same value used for `reserve` when creating the memory reservation described by `h`. <br/>
-_Effects_: Deallocates all the memory and additional internal resources associated with the memory reservation.<br/>
+_Effects_: Deallocates all the memory and additional internal resources associated with the memory reservation.
+If `n > 0`, handles to the memory reservation become invalid.<br/>
 _Throws_: Nothing.<br/>
