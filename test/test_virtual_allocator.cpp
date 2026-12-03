@@ -20,13 +20,13 @@ void test_is_always_equal()
 {
   using allocator_type = boost::container::virtual_allocator<int>;
 
-  BOOST_TEST_TRAIT_TRUE((
-    std::allocator_traits<allocator_type>::is_always_equal));
-
 #if !BOOST_WORKAROUND(BOOST_LIBSTDCXX_VERSION, < 60000)
   BOOST_TEST_TRAIT_TRUE((
-    boost::allocator_is_always_equal_t<allocator_type>));
+    std::allocator_traits<allocator_type>::is_always_equal));
 #endif
+
+  BOOST_TEST_TRAIT_TRUE((
+    boost::allocator_is_always_equal_t<allocator_type>));
 }
 
 void test_empty()
