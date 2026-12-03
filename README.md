@@ -85,8 +85,9 @@ In what follows,
 
 `typename X::reservation_handle`
 
-_Result_: A copyable and default-constructible type describing a memory reservation.<br/>
-_Remarks_: Reservation handles become invalid when the memory reservation they
+_Result_: A copyable and default-constructible type describing a memory reservation for `T`.<br/>
+_Remarks_: Default construction and copy operations on this type shall not exit via an exception.
+Reservation handles become invalid when the memory reservation they
 describe is modified. A copy of a valid reservation handle is valid and describes the
 same memory reservation. A default-constructed reservation handle is always valid and describes
 an empty memory reservation with size and maximum size equal to zero.
