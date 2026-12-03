@@ -7,14 +7,24 @@
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
 #include <boost/container/virtual_allocator.hpp>
+#include <boost/core/allocator_access.hpp>
 #include <boost/core/lightweight_test.hpp>
+#include <boost/core/lightweight_test_trait.hpp>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <memory>
 #include <new>
 
-static const auto retrieved_page_size = 
-  boost::container::virtual_allocator_detail::page_size();
+void test_is_always_equal()
+{
+  using allocator_type = boost::container::virtual_allocator<int>;
+
+  BOOST_TEST_TRAIT_TRUE((
+    std::allocator_traits<allocator_type>::is_always_equal));
+  BOOST_TEST_TRAIT_TRUE((
+    boost::allocator_is_always_equal_t<allocator_type>));
+}
 
 void test_empty()
 {
@@ -39,6 +49,9 @@ void test_empty()
   BOOST_TEST_EQ(al.size(h), 0u);
   al.release(h, 1);
 }
+
+static const auto retrieved_page_size = 
+  boost::container::virtual_allocator_detail::page_size();
 
 void test_rounding()
 {
@@ -208,6 +221,7 @@ void test_limits()
 
 int main()
 {
+  test_is_always_equal();
   test_empty();
   test_rounding();
   test_resize();
