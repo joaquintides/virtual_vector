@@ -184,10 +184,10 @@ public:
   void deallocate(pointer p, size_type n);
 
   reservation_handle reserve(size_type n);
-  pointer            data(reservation_handle h) const;
-  size_type          size(reservation_handle h) const;
+  pointer data(reservation_handle h) const;
+  size_type size(reservation_handle h) const;
   reservation_handle resize(reservation_handle h, size_type n, size_type m);
-  void               release(reservation_handle h, size_type n);
+  void release(reservation_handle h, size_type n);
 
   bool operator==(const virtual_allocator&) const noexcept;
   bool operator!=(const virtual_allocator&) const noexcept;
@@ -201,6 +201,19 @@ public:
 Implementation notes:
 
 * Only available on Windows and on POSIX platforms with `mmap`support.
+
+#### Description
+
+##### Concurrency guarantees
+
+Concurrent calls to `allocate` and `deallocate` do not introduce data races. 
+Calls to these functions that allocate or deallocate a particular unit of storage occur
+in a single total order, and each such deallocation happens before the next
+allocation (if any) in this order.
+
+Concurrent calls to `reserve`, `data`, `size`, `resize` and `release` do not introduce
+data races, provided no two calls access the same memory reservation if at least one
+of them modifies it. These operations do not guarantee inter-thread synchronization.
 
 #### Comparison
 
