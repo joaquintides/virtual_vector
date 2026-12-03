@@ -22,8 +22,11 @@ void test_is_always_equal()
 
   BOOST_TEST_TRAIT_TRUE((
     std::allocator_traits<allocator_type>::is_always_equal));
+
+#if !BOOST_WORKAROUND(BOOST_LIBSTDCXX_VERSION, < 60000)
   BOOST_TEST_TRAIT_TRUE((
     boost::allocator_is_always_equal_t<allocator_type>));
+#endif
 }
 
 void test_empty()
