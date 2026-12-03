@@ -134,3 +134,80 @@ or zero if `h` is default-constructed. <br/>
 _Effects_: Deallocates all the memory and additional internal resources associated with the memory reservation.
 If `n > 0`, handles to the memory reservation become invalid.<br/>
 _Throws_: Nothing.<br/>
+
+### `<boost/container/virtual_allocator.hpp>`
+
+Defines [`boost::container::virtual_allocator`](#class-template-boostcontainervirtual_allocator).
+
+```cpp
+namespace boost {
+namespace container {
+
+template<typename T>
+  class virtual_allocator;
+
+} // namespace container
+} // namespace boost
+```
+
+### Class template `boost::container::virtual_allocator`
+
+`boost::container::virtual_allocator` — A virtual allocator relying on the
+operating system's virtual memory capabilities. `boost::container::virtual_allocator<T>` is a 
+model of  [VirtualAllocator](#virtual-allocator-requirements).
+
+#### Synopsis
+
+```cpp
+// #include <boost/container/virtual_allocator.hpp>
+
+namespace boost {
+namespace container {
+
+template<typename T>
+class virtual_allocator
+{
+public:
+  using value_type = T;
+  using pointer = T*;
+  using const_pointer = const T*;
+  using size_type = std::size_t;
+  using difference_type = std::ptrdiff_t;
+  using propagate_on_container_move_assignment = std::true_type;
+  using reservation_handle = /* implementation-defined */;
+
+  virtual_allocator() noexcept;
+  template<typename U>
+    virtual_allocator(const virtual_allocator<U>&) noexcept;
+
+  pointer allocate(size_type n);
+  void deallocate(pointer p, size_type n);
+
+  reservation_handle reserve(size_type n);
+  pointer            data(reservation_handle h) const;
+  size_type          size(reservation_handle h) const;
+  reservation_handle resize(reservation_handle h, size_type n, size_type m);
+  void               release(reservation_handle h, size_type n);
+
+  bool operator==(const virtual_allocator&) const noexcept;
+  bool operator!=(const virtual_allocator&) const noexcept;
+};
+
+} // namespace container
+} // namespace boost
+```
+`std::allocator_traits<virtual_allocator<T>>​::​is_always_equal​::​value` is `true` for any `T`.
+
+Implementation notes:
+
+* Only available on Windows and on POSIX platforms with `mmap`support.
+
+#### Comparison
+
+`bool operator==(const virtual_allocator&) const noexcept;`
+
+_Returns_: `true`.
+
+`bool operator!=(const virtual_allocator&) const noexcept;`
+
+_Returns_: `false`.
