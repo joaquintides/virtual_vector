@@ -1,7 +1,7 @@
 # Virtual vector
 
 > [!NOTE]
-> `boost::container::virtual_vector` is not an official part of Boost.Container. It will we proposed for inclusion through a formal review process.
+> `boost::container::virtual_vector` is not an official part of Boost.Container. It will be proposed for inclusion through a formal review process.
 
 [![CI](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml)
 [![BSL 1.0](https://img.shields.io/badge/license-BSL_1.0-blue.svg)](https://www.boost.org/users/license.html) <img alt="C++11 required" src="https://img.shields.io/badge/standard-C%2b%2b11-blue.svg"> <img alt="Header-only library" src="https://img.shields.io/badge/build-header--only-blue.svg">
@@ -87,8 +87,8 @@ In what follows,
 
 _Result_: A default-constructible and copyable type describing a memory reservation for `T`.<br/>
 _Remarks_: Default construction and copy operations on this type shall not exit via an exception.
-Reservation handles become invalid when the memory reservation they
-describe is modified. A copy of a valid reservation handle is valid and describes the
+Reservation handles become invalid when the size of the memory reservation they describe changes 
+or the reservation is released. A copy of a valid reservation handle is valid and describes the
 same memory reservation. A default-constructed reservation handle is always valid and describes
 an empty memory reservation with size and maximum size equal to zero.
 
@@ -121,7 +121,8 @@ or zero if `h` is default-constructed. `m <= n`. <br/>
 _Effects_: Allocates or deallocates memory so that the size of the memory reservation is at least `m` 
 (or exactly `m` if `m == 0`) and not greater than `n`. If `m` is less than or equal to the current size, the size 
 does not increase. If the size changes, preexisting handles to the memory reservation
-become invalid. The memory reservation's base address does not change.<br/>
+become invalid. The memory reservation's base address does not change.
+The contents of the storage common to the original and modified reservations are preserved.<br/>
 _Returns_: A reservation handle describing the modified memory reservation.<br/>
 _Throws_: `resize` may throw an appropriate exception if `m` is greater than the memory reservation's size before the call,
 and throws nothing otherwise. If an exception is thrown, the memory reservation is not modified.<br/>
@@ -200,7 +201,8 @@ public:
 
 Implementation notes:
 
-* Only available on Windows and on POSIX platforms with `mmap`support.
+* Supported platforms: Windows, Linux, macOS and Cygwin. More POSIX-compliant operating
+systems may be added in the future.
 
 #### Description
 
