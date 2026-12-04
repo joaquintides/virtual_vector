@@ -257,10 +257,10 @@ public:
   }
 
   BOOST_CONTAINER_NODISCARD
-  bool operator==(const virtual_allocator&) const { return true; }
+  bool operator==(const virtual_allocator&) const noexcept { return true; }
 
   BOOST_CONTAINER_NODISCARD
-  bool operator!=(const virtual_allocator&) const { return false; }
+  bool operator!=(const virtual_allocator&) const noexcept { return false; }
 
 private:
   static size_type max_reservation_size() noexcept
