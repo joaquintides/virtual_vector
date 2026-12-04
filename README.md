@@ -315,3 +315,23 @@ template<typename T, typename VirtualAllocator>
 } // namespace container
 } // namespace boost
 ```
+
+### Class template `boost::container::virtual_vector`
+
+`boost::container::virtual_vector` — A `std::vector`-like container providing stable
+growth without relocation of preexisting elements.
+`boost::container::virtual_vector<T, VirtualAllocator>` is a model of
+[Container](https://en.cppreference.com/w/cpp/named_req/Container.html),
+[ReversibleContainer](https://en.cppreference.com/w/cpp/named_req/ReversibleContainer.html),
+[AllocatorAwareContainer](https://en.cppreference.com/w/cpp/named_req/AllocatorAwareContainer.html) and
+[SequenceContainer](https://en.cppreference.com/w/cpp/named_req/SequenceContainer.html).
+All the extra operations of a SequenceContainer are provided except `push_front`, 
+`prepend_range`, `pop_front` and `emplace_front`.
+
+The iterators of `virtual_vector` are models of
+[LegacyRandomAccessIterator](https://en.cppreference.com/cpp/named_req/RandomAccessIterator).
+
+At construction time, `virtual_vector` is specified the maximum capacity it can potentially
+attain and reserves a suitable virtual address range. Actual memory allocations and deallocations
+are mapped to that address range keeping iterator and reference stability
+for end insertion and end erasure operations.
