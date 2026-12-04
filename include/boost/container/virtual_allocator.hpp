@@ -276,9 +276,13 @@ private:
     return size;
   }
 
-  /* *_impl functions are declared noinline so that they stay out of hot paths.
-   * They're static and called by their user-level non-static, inline
-   * counterparts to help optimizers get rid of the *this argument.
+  /* To guarantee that reserve/resize/release stay out of hot paths, they
+   * delegate to static, noinline counterparts. The fact that these are
+   * static allows the compiler to get rid of the *this arg in the call:
+   * otherwise, as virtual_allocator is typically a subobject (base or
+   * member) of the enclosing container, the container's address would
+   * escape and compilers would be forced to keep all its members in memory
+   * during hot insertion/deletion loops.
    */
 
   BOOST_NOINLINE static reservation_handle reserve_impl(size_type n)
