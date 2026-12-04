@@ -71,7 +71,7 @@ _Virtual allocators_ are class-type objects modelling
 extra capabilities for the creation, resizing and destruction of _memory reservations_.
 A memory reservation for a type `T` is characterized by its _base address_, _size_ and 
 _maximum size_, where _base address_ points to contiguous storage suitable for
-constructing up to _size_ objects of type T.
+constructing up to _size_ objects of type `T`.
 
 In what follows, 
 
@@ -217,7 +217,28 @@ Concurrent calls to `reserve`, `data`, `size`, `resize` and `release` do not int
 data races, provided no two calls access the same memory reservation if at least one
 of them modifies it. These operations do not guarantee inter-thread synchronization.
 
-#### Comparison
+#### Members
+
+`virtual_allocator<T>` meets the 
+[VirtualAllocator](#virtual-allocator-requirements) requirements. This section only 
+describes semantics additional to those requirements.
+
+`pointer allocate(size_type n);`
+
+_Mandates_: `T` is not an incomplete type.<br/>
+_Throws_: `std::bad_alloc` if the storage cannot be obtained.<br/>
+_Remarks_: Supports over-aligned types.
+
+`reservation_handle reserve(size_type n);`
+
+_Mandates_: `T` is not an incomplete type.<br/>
+_Throws_: `std::bad_alloc` if  if the reservation cannot be made.<br/>
+_Remarks_: Supports over-aligned types.
+
+`reservation_handle resize(reservation_handle h, size_type n, size_type m);`
+
+_Throws_: `std::bad_alloc` if `m` is greater than the reservation's current size and
+storage cannot be obtained. Throws nothing otherwise.
 
 `bool operator==(const virtual_allocator&) const noexcept;`
 
