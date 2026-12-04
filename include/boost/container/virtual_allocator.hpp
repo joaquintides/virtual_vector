@@ -223,7 +223,7 @@ public:
     return new_allocator<T>{}.allocate(n);
   }
 
-  void deallocate(pointer p, size_type n) noexcept
+  void deallocate(pointer p, size_type n)
   {
     new_allocator<T>{}.deallocate(p, n);
   }
@@ -257,10 +257,10 @@ public:
   }
 
   BOOST_CONTAINER_NODISCARD
-  bool operator==(const virtual_allocator&) const noexcept { return true; }
+  bool operator==(const virtual_allocator&) const { return true; }
 
   BOOST_CONTAINER_NODISCARD
-  bool operator!=(const virtual_allocator&) const noexcept { return false; }
+  bool operator!=(const virtual_allocator&) const { return false; }
 
 private:
   static size_type max_reservation_size() noexcept
