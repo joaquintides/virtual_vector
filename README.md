@@ -358,8 +358,144 @@ for end insertion and end erasure operations.
 
 #### Synopsis
 
-[TBW]
+```cpp
+// #include <boost/container/virtual_container.hpp>
 
+namespace boost {
+namespace container {
+
+template<typename T, typename VirtualAllocator = virtual_allocator<T>>
+class virtual_vector
+{
+public:
+  // types
+  using value_type = T;
+  using allocator_type = VirtualAllocator;
+  using pointer = std::allocator_traits<VirtualAllocator>::pointer;
+  using const_pointer = std::allocator_traits<VirtualAllocator>::const_pointer;
+  using reference = T&;
+  using const_reference = const T&;
+  using size_type = /* implementation-defined */;
+  using difference_type = /* implementation-defined */;
+  using iterator = /* implementation-defined */;  
+  using const_iterator = /* implementation-defined */;
+  using reverse_iterator = std::reverse_iterator<iterator>;
+  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+
+  // construct/copy/destroy
+  explicit virtual_vector(
+    size_type mc, const VirtualAllocator& al_ = VirtualAllocator());
+  virtual_vector(
+    size_type mc, size_type n, 
+    const VirtualAllocator& al_ = VirtualAllocator());
+  virtual_vector(
+    size_type mc, size_type n, const T& x,
+    const VirtualAllocator& al_ = VirtualAllocator());
+  template<typename InputIterator>
+    virtual_vector(
+      size_type mc, InputIterator first, InputIterator last,
+      const VirtualAllocator& al_ = VirtualAllocator());
+  template</* container-compatible-range<T> */ R>
+    virtual_vector(
+      size_type mc, std::from_range_t, R&& rg,
+      const VirtualAllocator& al_ = VirtualAllocator());
+  virtual_vector(const virtual_vector& x);
+  virtual_vector(virtual_vector&& x) noexcept;
+  virtual_vector(
+    const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al_);
+  virtual_vector(
+    virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al_);
+  virtual_vector(
+    size_type mc, std::initializer_list<T> il,
+    const VirtualAllocator& al_ = VirtualAllocator());
+  ~virtual_vector();
+
+  virtual_vector& operator=(const virtual_vector& x);
+  virtual_vector& operator=(virtual_vector&& x)
+    noexcept(
+      std::allocator_traits<VirtualAllocator>::
+        propagate_on_container_move_assignment::value ||
+      std::allocator_traits<VirtualAllocator>::is_always_equal::value);
+  virtual_vector& operator=(std::initializer_list<T> il);
+  template<typename InputIterator>
+    void assign(InputIterator first, InputIterator last);
+  template</* container-compatible-range<T> */ R>
+    void assign_range(R&& rg);
+  void assign(size_type n, const T& x);
+  void assign(std::initializer_list<T> il);
+  allocator_type get_allocator() const noexcept { return al(); }
+
+  // iterators
+  iterator               begin() noexcept;
+  const_iterator         begin() const noexcept;
+  iterator               end() noexcept;
+  const_iterator         end() const noexcept;
+  reverse_iterator       rbegin() noexcept;
+  const_reverse_iterator rbegin() const noexcept;
+  reverse_iterator       rend() noexcept;
+  const_reverse_iterator rend() const noexcept;
+  const_iterator         cbegin() const noexcept;
+  const_iterator         cend() const noexcept;
+  const_reverse_iterator crbegin() const noexcept;
+  const_reverse_iterator crend() const noexcept;
+
+  // capacity
+  bool      empty() const noexcept;
+  size_type size() const noexcept;
+  size_type max_size() const noexcept;
+  size_type capacity() const noexcept;
+  void      resize(size_type n);
+  void      resize(size_type n, const T& v);
+  void      reserve(size_type n)
+  void      shrink_to_fit();
+
+  // element access
+  reference       operator[](size_type n);
+  const_reference operator[](size_type n) const;
+  reference       at(size_type n);
+  const_reference at(size_type n) const;
+  reference       front();
+  const_reference front() const;
+  reference       back();
+  const_reference back() const;
+
+  // data access
+  T*       data() noexcept;
+  const T* data() const noexcept;
+
+  // modifiers
+  template<typename... Args>
+    reference emplace_back(Args&&... args);
+  void push_back(const T& v);
+  void push_back(T&& v);
+  template</* container-compatible-range<T> */ R>
+    void append_range(R&& rg);
+  void pop_back();
+
+  template<typename... Args> 
+    iterator emplace(const_iterator pos, Args&&... args);
+  iterator insert(const_iterator pos, const T& x);
+  iterator insert(const_iterator pos, T&& x);
+  iterator insert(const_iterator pos, size_type n, const T& x);
+  template<typename InputIterator>
+    iterator insert(
+      const_iterator pos, InputIterator first, InputIterator last);
+  template</* container-compatible-range<T> */ R>
+    iterator insert_range(const_iterator pos, R&& rg);
+  iterator insert(const_iterator pos, std::initializer_list<T> il);
+  iterator erase(const_iterator pos);
+  iterator erase(const_iterator first, const_iterator last);
+  void swap(virtual_vector& x)
+    noexcept(
+      std::allocator_traits<VirtualAllocator>::
+        propagate_on_container_swap::value ||
+      std::allocator_traits<VirtualAllocator>::is_always_equal::value);
+  void clear() noexcept;
+};
+
+} // namespace container
+} // namespace boost
+```
 #### Description
 
 ##### Template parameters
