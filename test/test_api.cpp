@@ -463,6 +463,10 @@ void test()
     BOOST_TEST_EQ(cx.data(), base);
   }
   {
+    Vector x{mc};
+    BOOST_TEST_THROWS(x.reserve(2 * mc), std::length_error);
+  }
+  {
     const size_type big_max_capacity = (size_type)(mc * 64);
     Vector x{big_max_capacity};
     x.reserve(big_max_capacity);

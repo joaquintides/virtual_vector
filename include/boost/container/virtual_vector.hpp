@@ -499,6 +499,10 @@ public:
 
   void reserve(size_type n) /* unlike std::vector, this can reduce capacity */
   {
+    if(n > max_capacity_) {
+      boost::throw_exception(
+        std::length_error("boost::container::virtual_vector::reserve"));
+    }
     h_ = al().resize(h_, max_capacity_, (std::max)(size_, n));
   }
 
