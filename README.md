@@ -342,3 +342,26 @@ At construction time, `virtual_vector` is specified the maximum capacity it can 
 attain and reserves a suitable virtual address range. Actual memory allocations and deallocations
 are mapped to that address range keeping iterator and reference stability
 for end insertion and end erasure operations.
+
+#### Synopsis
+
+[TBW]
+
+#### Description
+
+##### Template parameters
+
+| Parameter | Description |
+|--|--|
+| `T` | The cv-unqualified object type of the elements inserted into the container. |
+| `VirtualAllocator` | A [VirtualAllocator](#virtual-allocator-requirements) whose value type is `T`. |
+
+##### Exception safety guarantees
+
+Except when explicitly noted, all non-const member functions and associated functions taking
+`boost::container::virtual_vector` by non-const reference provide the
+[basic exception guarantee](https://en.cppreference.com/w/cpp/language/exceptions#Exception_safety),
+whereas all const member functions and associated functions taking
+`boost::container::virtual_vector` by const reference provide the
+[strong exception guarantee](https://en.cppreference.com/w/cpp/language/exceptions#Exception_safety).
+
