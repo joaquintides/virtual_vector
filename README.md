@@ -3,7 +3,7 @@
 > [!NOTE]
 > `boost::container::virtual_vector` is not an official part of Boost.Container. It will be proposed for inclusion through a formal review process.
 
-[![CI](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml)
+[![CI](https://github.com/joaquintides/virtualvector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtualvector/actions/workflows/ci.yml)
 [![BSL 1.0](https://img.shields.io/badge/license-BSL_1.0-blue.svg)](https://www.boost.org/users/license.html) <img alt="C++11 required" src="https://img.shields.io/badge/standard-C%2b%2b11-blue.svg"> <img alt="Header-only library" src="https://img.shields.io/badge/build-header--only-blue.svg">
 
 `boost::container::virtual_vector` is a `std::vector`-like container
@@ -25,6 +25,7 @@ spikes associated with reallocation.
   * [Class template `boost::container::virtual_vector`](#class-template-boostcontainervirtual_vector)
     * [Synopsis](#synopsis-1)
     * [Description](#description-1)
+    * [Constructors, copy and assignment](#constructors-copy-and-assignment)
 
 ## Introduction
 
@@ -384,30 +385,30 @@ public:
 
   // construct/copy/destroy
   explicit virtual_vector(
-    size_type mc, const VirtualAllocator& al_ = VirtualAllocator());
+    size_type mc, const VirtualAllocator& al = VirtualAllocator());
   virtual_vector(
     size_type mc, size_type n, 
-    const VirtualAllocator& al_ = VirtualAllocator());
+    const VirtualAllocator& al = VirtualAllocator());
   virtual_vector(
     size_type mc, size_type n, const T& x,
-    const VirtualAllocator& al_ = VirtualAllocator());
+    const VirtualAllocator& al = VirtualAllocator());
   template<typename InputIterator>
     virtual_vector(
       size_type mc, InputIterator first, InputIterator last,
-      const VirtualAllocator& al_ = VirtualAllocator());
+      const VirtualAllocator& al = VirtualAllocator());
   template</* container-compatible-range<T> */ R>
     virtual_vector(
       size_type mc, std::from_range_t, R&& rg,
-      const VirtualAllocator& al_ = VirtualAllocator());
+      const VirtualAllocator& al = VirtualAllocator());
   virtual_vector(const virtual_vector& x);
   virtual_vector(virtual_vector&& x) noexcept;
   virtual_vector(
-    const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al_);
+    const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al);
   virtual_vector(
-    virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al_);
+    virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);
   virtual_vector(
     size_type mc, std::initializer_list<T> il,
-    const VirtualAllocator& al_ = VirtualAllocator());
+    const VirtualAllocator& al = VirtualAllocator());
   ~virtual_vector();
 
   virtual_vector& operator=(const virtual_vector& x);
@@ -514,3 +515,74 @@ whereas all const member functions and associated functions taking
 `boost::container::virtual_vector` by const reference provide the
 [strong exception guarantee](https://en.cppreference.com/w/cpp/language/exceptions#Exception_safety).
 
+#### Constructors, copy and assignment
+
+`explicit virtual_vector(`<br/>
+` size_type mc, const VirtualAllocator& al = VirtualAllocator());`
+
+_Effects_: Constructs an empty `virtual_vector`, using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Constant.
+
+`virtual_vector(`<br/>
+`  size_type mc, size_type n,`<br/>
+`  const VirtualAllocator& al = VirtualAllocator());`
+
+_Preconditions_: T is [DefaultInsertable](https://en.cppreference.com/w/cpp/named_req/DefaultInsertable.html) into `virtual_vector`.<br/>
+_Effects_: Constructs a `virtual_vector` with `n` default-inserted elements, using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Linear in `n`.
+
+`virtual_vector(`<br/>
+`  size_type mc, size_type n, const T& x,`<br/>
+`  const VirtualAllocator& al = VirtualAllocator());`
+
+_Preconditions_: T is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
+_Effects_: Constructs a `virtual_vector` with `n` copies of `x`, using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Linear in `n`.
+
+`template<typename InputIterator>`<br/>
+`  virtual_vector(`<br/>
+`    size_type mc, InputIterator first, InputIterator last,`<br/>
+`    const VirtualAllocator& al = VirtualAllocator());`
+
+_Effects_: Constructs a `virtual_vector` equal to the range `[first, last)`, using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Linear in `std::distance(first, last)`.
+
+`template</* container-compatible-range<T> */ R>`<br/>
+`  virtual_vector(`<br/>
+`    size_type mc, std::from_range_t, R&& rg,`<br/>
+`    const VirtualAllocator& al = VirtualAllocator());`
+
+_Effects_: Constructs a `virtual_vector` equal to the range `rg`, using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Linear in `std::ranges::distance(rg)`.
+
+`virtual_vector(const virtual_vector& x);`<br/>
+`virtual_vector(`<br/>
+`  const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al);`
+
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
+_Effects_: Constructs a `virtual_vector` equal to `x` and with the same maximum capacity. If the second overload is called, uses `al`.<br/>
+_Complexity_: Linear in `x.size()`.
+
+`virtual_vector(virtual_vector&&) noexcept;`<br/>
+`virtual_vector(`<br/>
+` virtual_vector&&, const std::type_identity_t<VirtualAllocator>& al);`
+
+_Preconditions:_ For the second overload, when `std::allocator_traits<Allocator>::is_always_equal::value` is `false`, `T` meets the [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) requirements.<br/>
+_Effects:_ Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
+When the first overload is called, or the second overload is called and `al == x.get_allocator()` is true,
+the internal storage of `x` is moved into `*this`.
+Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
+Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`. <br/>
+If the second overload is called and `al == x.get_allocator()` is `false`, each element in `x` is moved into `*this` in their original order.
+Pointers and references to the elements of `x` and iterators into `x` are invalidated. <br/>
+_Postconditions:_ `x.empty()` is `true`.<br/>
+_Complexity:_ If the second overload is called and `al == x.get_allocator()` is `false`, linear in `x.size()`.
+Otherwise constant.
+
+`virtual_vector(`<br/>
+`  size_type mc, std::initializer_list<T> il,`<br/>
+`  const VirtualAllocator& al_ = VirtualAllocator());`<br/>
+
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
+_Effects_: Constructs a `virtual_vector` equal to `il`,  using the specified maximum capacity and virtual allocator.<br/>
+_Complexity_: Linear in `il.size()`.
