@@ -250,7 +250,8 @@ _Returns_: `false`.
 
 ### `<boost/container/virtual_vector.hpp>`
 
-Defines `boost::container::virtual_vector` [LINK] and associated functions.
+Defines [`boost::container::virtual_vector`](#class-template-boostcontainervirtual_vector)
+and associated functions.
 
 ```cpp
 namespace boost {
