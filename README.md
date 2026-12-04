@@ -321,14 +321,15 @@ template<typename T, typename VirtualAllocator>
 
 `boost::container::virtual_vector` — A `std::vector`-like container providing stable
 growth without relocation of preexisting elements.
-`boost::container::virtual_vector<T, VirtualAllocator>` is a model of
+`boost::container::virtual_vector<T, VirtualAllocator>` meets the requirements of
 [Container](https://en.cppreference.com/w/cpp/named_req/Container.html),
 [ReversibleContainer](https://en.cppreference.com/w/cpp/named_req/ReversibleContainer.html),
 [AllocatorAwareContainer](https://en.cppreference.com/w/cpp/named_req/AllocatorAwareContainer.html) and
 [SequenceContainer](https://en.cppreference.com/w/cpp/named_req/SequenceContainer.html),
-with the following exception  :
+with the following exception:
 
-* All the mandated constructors receive an additional maximum capacity argument
+* Other than copy/move constructors with or without an allocator argument,
+all the mandated constructors receive an additional maximum capacity argument
 in their first position (this also implies that no default constructor is provided).
 
 All the extra operations of a SequenceContainer are provided except `push_front`, 
