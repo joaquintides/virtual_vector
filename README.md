@@ -354,13 +354,13 @@ The iterators of `virtual_vector` are models of
 
 At construction time, `virtual_vector` is specified the maximum capacity it can potentially
 attain and reserves a suitable virtual address range. Actual memory allocations and deallocations
-are mapped to that address range keeping iterator and reference stability
+are mapped to that address range, keeping iterator and reference stability
 for end insertion and end erasure operations.
 
 #### Synopsis
 
 ```cpp
-// #include <boost/container/virtual_container.hpp>
+// #include <boost/container/virtual_vector.hpp>
 
 namespace boost {
 namespace container {
@@ -403,7 +403,7 @@ public:
   virtual_vector(const virtual_vector& x);
   virtual_vector(virtual_vector&& x) noexcept;
   virtual_vector(
-    const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al);
+    const virtual_vector& x, const std::type_identity_t<VirtualAllocator>& al);
   virtual_vector(
     virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);
   virtual_vector(
@@ -447,7 +447,7 @@ public:
   size_type capacity() const noexcept;
   void      resize(size_type n);
   void      resize(size_type n, const T& v);
-  void      reserve(size_type n)
+  void      reserve(size_type n);
   void      shrink_to_fit();
 
   // element access
@@ -527,7 +527,7 @@ _Complexity_: Constant.
 `  size_type mc, size_type n,`<br/>
 `  const VirtualAllocator& al = VirtualAllocator());`
 
-_Preconditions_: T is [DefaultInsertable](https://en.cppreference.com/w/cpp/named_req/DefaultInsertable.html) into `virtual_vector`.<br/>
+_Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/w/cpp/named_req/DefaultInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` with `n` default-inserted elements, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `n`.
 
@@ -535,7 +535,7 @@ _Complexity_: Linear in `n`.
 `  size_type mc, size_type n, const T& x,`<br/>
 `  const VirtualAllocator& al = VirtualAllocator());`
 
-_Preconditions_: T is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` with `n` copies of `x`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `n`.
 
@@ -563,11 +563,11 @@ _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named
 _Effects_: Constructs a `virtual_vector` equal to `x` and with the same maximum capacity. If the second overload is called, uses `al`.<br/>
 _Complexity_: Linear in `x.size()`.
 
-`virtual_vector(virtual_vector&&) noexcept;`<br/>
+`virtual_vector(virtual_vector&& x) noexcept;`<br/>
 `virtual_vector(`<br/>
-` virtual_vector&&, const std::type_identity_t<VirtualAllocator>& al);`
+` virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);`
 
-_Preconditions:_ For the second overload, when `std::allocator_traits<Allocator>::is_always_equal::value` is `false`, `T` meets the [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) requirements.<br/>
+_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` meets the [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) requirements.<br/>
 _Effects:_ Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
 When the first overload is called, or the second overload is called and `al == x.get_allocator()` is true,
 the internal storage of `x` is moved into `*this`.
@@ -581,7 +581,7 @@ Otherwise constant.
 
 `virtual_vector(`<br/>
 `  size_type mc, std::initializer_list<T> il,`<br/>
-`  const VirtualAllocator& al_ = VirtualAllocator());`<br/>
+`  const VirtualAllocator& al = VirtualAllocator());`<br/>
 
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to `il`,  using the specified maximum capacity and virtual allocator.<br/>
