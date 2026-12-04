@@ -247,3 +247,71 @@ _Returns_: `true`.
 `bool operator!=(const virtual_allocator&) const noexcept;`
 
 _Returns_: `false`.
+
+### `<boost/container/virtual_vector.hpp>`
+
+Defines `boost::container::virtual_vector` [LINK] and associated functions.
+
+```cpp
+namespace boost {
+namespace container {
+
+template<typename T, typename VirtualAllocator = virtual_allocator<T>>
+  class virtual_vector;
+
+template<typename T, typename VirtualAllocator>
+  void swap(
+    virtual_vector<T, VirtualAllocator>& x,
+    virtual_vector<T, VirtualAllocator>& y)
+    noexcept(noexcept(x.swap(y)));
+
+template<typename T, typename VirtualAllocator, typename U = T>
+  typename virtual_vector<T, VirtualAllocator>::size_type
+    erase(virtual_vector<T, VirtualAllocator>& x, const U& value);
+
+template<typename T, typename VirtualAllocator, typename Pred>
+  typename virtual_vector<T, VirtualAllocator>::size_type
+    erase_if(virtual_vector<T, VirtualAllocator>& x, Pred pred);
+
+template<typename T, typename VirtualAllocator>
+  bool operator==(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+// provided only if the standard library does not provide <compare>
+
+template<typename T, typename VirtualAllocator>
+  bool operator!=(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+template<typename T, typename VirtualAllocator>
+  bool operator<(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+template<typename T, typename VirtualAllocator>
+  bool operator>(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+template<typename T, typename VirtualAllocator>
+  bool operator<=(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+template<typename T, typename VirtualAllocator>
+  bool operator>=(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+// provided only if the standard library provides <compare>
+
+template<typename T, typename VirtualAllocator>
+  auto operator<=>(
+    const virtual_vector<T, VirtualAllocator>& x,
+    const virtual_vector<T, VirtualAllocator>& y);
+
+} // namespace container
+} // namespace boost
+```
