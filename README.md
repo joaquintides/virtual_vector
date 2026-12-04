@@ -232,7 +232,7 @@ _Remarks_: Supports over-aligned types.
 `reservation_handle reserve(size_type n);`
 
 _Mandates_: `T` is not an incomplete type.<br/>
-_Throws_: `std::bad_alloc` if  if the reservation cannot be made.<br/>
+_Throws_: `std::bad_alloc` if the reservation cannot be made.<br/>
 _Remarks_: Supports over-aligned types.
 
 `reservation_handle resize(reservation_handle h, size_type n, size_type m);`
