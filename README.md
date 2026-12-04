@@ -3,7 +3,7 @@
 > [!NOTE]
 > `boost::container::virtual_vector` is not an official part of Boost.Container. It will be proposed for inclusion through a formal review process.
 
-[![CI](https://github.com/joaquintides/virtualvector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtualvector/actions/workflows/ci.yml)
+[![CI](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/joaquintides/virtual_vector/actions/workflows/ci.yml)
 [![BSL 1.0](https://img.shields.io/badge/license-BSL_1.0-blue.svg)](https://www.boost.org/users/license.html) <img alt="C++11 required" src="https://img.shields.io/badge/standard-C%2b%2b11-blue.svg"> <img alt="Header-only library" src="https://img.shields.io/badge/build-header--only-blue.svg">
 
 `boost::container::virtual_vector` is a `std::vector`-like container
@@ -109,8 +109,8 @@ an empty memory reservation with size and maximum size equal to zero.
 `a.reserve(n)`
 
 _Result_: `X::reservation_handle`<br/>
-_Effects_: A memory reservation is created with initial size zero and maximum size `n`.<br/>
-_Returns_: A reservation handle describing the memory reservation.<br/>
+_Effects_: If `n > 0`, a memory reservation is created with initial size zero and maximum size `n`.<br/>
+_Returns_: If `n > 0`, a reservation handle describing the memory reservation; otherwise, a default-constructed reservation handle.<br/>
 _Throws_: `reserve` may throw an appropriate exception if `n > 0`, and throws nothing otherwise.<br/>
 
 `a1.data(h)`
@@ -557,7 +557,7 @@ _Complexity_: Linear in `std::ranges::distance(rg)`.
 
 `virtual_vector(const virtual_vector& x);`<br/>
 `virtual_vector(`<br/>
-`  const virtual_vector& x, std::type_identity_t<VirtualAllocator>& al);`
+`  const virtual_vector& x, const std::type_identity_t<VirtualAllocator>& al);`
 
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to `x` and with the same maximum capacity. If the second overload is called, uses `al`.<br/>
