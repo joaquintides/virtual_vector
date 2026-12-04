@@ -195,6 +195,19 @@ template<typename VirtualVector>
 void move_assign_elements_if(
   std::false_type, VirtualVector&, VirtualVector&) {}
 
+template<typename VirtualVector>
+void move_append_elements_if(
+  std::true_type, VirtualVector& x, VirtualVector& y)
+{
+  x.insert(
+    x.end(),
+    std::make_move_iterator(y.begin()), std::make_move_iterator(y.end()));
+}
+
+template<typename VirtualVector>
+void move_append_elements_if(
+  std::false_type, VirtualVector&, VirtualVector&) {}
+
 template<typename T>
 void swap_if(std::true_type, T& x, T& y) { using std::swap; swap(x, y); }
 
@@ -309,11 +322,14 @@ public:
       transfer_from(x);
     }
     else {
+      using not_always_equal = std::integral_constant<
+        bool,
+        !allocator_is_always_equal_t<VirtualAllocator>::value>;
+
       h_ = al().reserve(x.max_capacity_);
       max_capacity_ = x.max_capacity_;
-      append_impl(x.begin(), x.end(), [this] (T* p, iterator it) {
-        allocator_construct(al(), p, std::move(*it));
-      });
+      virtual_vector_detail::move_append_elements_if(
+        not_always_equal{}, *this, x);
       x.clear();
     }
   }

@@ -24,6 +24,7 @@
 #include <utility>
 
 using boost::container::virtual_vector;
+using boost::container::virtual_allocator;
 
 struct non_moveable
 {
@@ -63,6 +64,12 @@ struct non_copy_assignable
 
 int main()
 {
+  {
+    virtual_vector<non_moveable> x{8};
+    x.emplace_back(1);
+    virtual_vector<non_moveable> y{std::move(x), virtual_allocator<int>{}};
+    (void)y;
+  }
   {
     virtual_vector<non_moveable> x{8}, y{8};
     (void)x.emplace_back(1);
