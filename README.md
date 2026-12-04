@@ -325,7 +325,12 @@ growth without relocation of preexisting elements.
 [Container](https://en.cppreference.com/w/cpp/named_req/Container.html),
 [ReversibleContainer](https://en.cppreference.com/w/cpp/named_req/ReversibleContainer.html),
 [AllocatorAwareContainer](https://en.cppreference.com/w/cpp/named_req/AllocatorAwareContainer.html) and
-[SequenceContainer](https://en.cppreference.com/w/cpp/named_req/SequenceContainer.html).
+[SequenceContainer](https://en.cppreference.com/w/cpp/named_req/SequenceContainer.html),
+with the following exception  :
+
+* All the mandated constructors receive an additional maximum capacity argument
+in their first position (this also implies that no default constructor is provided).
+
 All the extra operations of a SequenceContainer are provided except `push_front`, 
 `prepend_range`, `pop_front` and `emplace_front`.
 
