@@ -13,6 +13,19 @@ the underlying operating system's virtual memory facilities. For large numbers o
 `virtual_vector` can grow significantly faster than `std::vector`, while greatly reducing the latency 
 spikes associated with reallocation.
 
+* [Introduction](#introduction)
+* [Reference](#reference)
+  * [Virtual allocator requirements](#virtual-allocator-requirements)
+  * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
+  * [Class template `boost::container::virtual_allocator`](#class-template-boostcontainervirtual_allocator)
+    * [Synopsis](#synopsis)
+    * [Description](#description)
+    * [Members](#members)
+  * [`<boost/container/virtual_vector.hpp>`](#boostcontainervirtual_vectorhpp)
+  * [Class template `boost::container::virtual_vector`](#class-template-boostcontainervirtual_vector)
+    * [Synopsis](#synopsis-1)
+    * [Description](#description-1)
+
 ## Introduction
 
 Suppose we want to store a large incoming stream of data of unknown size, efficiently
