@@ -228,8 +228,60 @@ public:
     new_allocator<T>{}.deallocate(p, n);
   }
 
-  BOOST_CONTAINER_NODISCARD BOOST_NOINLINE 
-  static reservation_handle reserve(size_type n)
+  BOOST_CONTAINER_NODISCARD reservation_handle reserve(size_type n)
+  {
+    return reserve_impl(n);
+  }
+
+  BOOST_CONTAINER_NODISCARD 
+  pointer data(const reservation_handle& h) const noexcept 
+  { 
+    return h.data;
+  }
+
+  BOOST_CONTAINER_NODISCARD
+  size_type size(const reservation_handle& h) const noexcept
+  { 
+    return h.size;
+  }
+
+  BOOST_CONTAINER_NODISCARD reservation_handle resize(
+    reservation_handle h, size_type n, size_type m)
+  {
+    return resize_impl(h, n, m);
+  }
+
+  void release(reservation_handle h, size_type n)
+  {
+    release_impl(h, n);
+  }
+
+  BOOST_CONTAINER_NODISCARD
+  bool operator==(const virtual_allocator&) const noexcept { return true; }
+
+  BOOST_CONTAINER_NODISCARD
+  bool operator!=(const virtual_allocator&) const noexcept { return false; }
+
+private:
+  static size_type max_reservation_size() noexcept
+  {
+    static const size_type size = [] {
+      /* subtract overhead for alignment and page granularity */
+      const auto limit = static_cast<size_type>(
+        (std::numeric_limits<difference_type>::max)());
+      const auto overhead = 
+        (alignof(T) - 1) + (virtual_allocator_detail::page_size() - 1);
+      return overhead > limit ? 0 : (limit - overhead) / sizeof(T);
+    }();
+    return size;
+  }
+
+  /* *_impl functions are declared noinline so that they stay out of hot paths.
+   * They're static and called by their user-level non-static, inline
+   * counterparts to help optimizers get rid of the *this argument.
+   */
+
+  BOOST_NOINLINE static reservation_handle reserve_impl(size_type n)
   {
     if(n == 0) return {};
     if(n > max_reservation_size()) {
@@ -242,16 +294,7 @@ public:
     return reservation_handle{static_cast<pointer>(data_)};
   }
 
-  BOOST_CONTAINER_NODISCARD 
-  static pointer data(const reservation_handle& h) noexcept 
-  { return h.data; }
-
-  BOOST_CONTAINER_NODISCARD
-  static size_type size(const reservation_handle& h) noexcept
-  { return h.size; }
-
-  BOOST_CONTAINER_NODISCARD BOOST_NOINLINE 
-  static reservation_handle resize(
+  BOOST_NOINLINE static reservation_handle resize_impl(
     reservation_handle h, size_type n, size_type m)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
@@ -279,32 +322,12 @@ public:
     return h;
   }
 
-  BOOST_NOINLINE static void release(reservation_handle h, size_type n)
+  BOOST_NOINLINE static void release_impl(reservation_handle h, size_type n)
   {
     BOOST_ASSERT((h && n != 0) || (!h && n == 0));
     if(h) {
       virtual_allocator_detail::release(h.data, n * sizeof(T), alignof(T));
     }
-  }
-
-  BOOST_CONTAINER_NODISCARD
-  bool operator==(const virtual_allocator&) const noexcept { return true; }
-
-  BOOST_CONTAINER_NODISCARD
-  bool operator!=(const virtual_allocator&) const noexcept { return false; }
-
-private:
-  static size_type max_reservation_size() noexcept
-  {
-    static const size_type size = [] {
-      /* subtract overhead for alignment and page granularity */
-      const auto limit = static_cast<size_type>(
-        (std::numeric_limits<difference_type>::max)());
-      const auto overhead = 
-        (alignof(T) - 1) + (virtual_allocator_detail::page_size() - 1);
-      return overhead > limit ? 0 : (limit - overhead) / sizeof(T);
-    }();
-    return size;
   }
 };
 
