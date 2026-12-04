@@ -567,7 +567,8 @@ _Complexity_: Linear in `x.size()`.
 `virtual_vector(`<br/>
 ` virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);`
 
-_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` meets the [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) requirements.<br/>
+_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` must
+the [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`.<br/>
 _Effects:_ Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
 When the first overload is called, or the second overload is called and `al == x.get_allocator()` is true,
 the internal storage of `x` is moved into `*this`.
