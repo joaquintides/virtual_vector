@@ -521,6 +521,7 @@ whereas all const member functions and associated functions taking
 ` size_type mc, const VirtualAllocator& al = VirtualAllocator());`
 
 _Effects_: Constructs an empty `virtual_vector`, using the specified maximum capacity and virtual allocator.<br/>
+_Throws_: Nothing if `n == 0`.<br/>
 _Complexity_: Constant.
 
 `virtual_vector(`<br/>
@@ -529,7 +530,6 @@ _Complexity_: Constant.
 
 _Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/w/cpp/named_req/DefaultInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` with `n` default-inserted elements, using the specified maximum capacity and virtual allocator.<br/>
-_Throws_: Nothing if `n == 0`.<br/>
 _Complexity_: Linear in `n`.
 
 `virtual_vector(`<br/>
