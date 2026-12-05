@@ -591,11 +591,11 @@ _Complexity_: Linear in `il.size()`.
 `virtual_vector& operator=(const virtual_vector& x);`
 
 _Preconditions:_ `T`  is [`CopyInsertable`](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
-and [`CopyAssignable`](https://en.cppreference.com/w/cpp/named_req/CopyAssignable). <br/>
-_Effects:_ `*this` is assigned the same maximum capacity as `x`.
-If `std::allocator_traits<Allocator>::propagate_on_container_move_assignment::value` is `true`,
-the allocator of `*this` is replaced by a copy of the allocator of `x`.
-All elements in `*this` are either copy-assigned to, or destroyed.
-All elements in `x` are copied into `*this`, maintaining their relative order.
-<br/>
+and [`CopyAssignable`](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
+_Effects:_ Does nothing if `this == &x`. Otherwise: `*this` is assigned the same maximum capacity as `x`;
+if `std::allocator_traits<VirtualAllocator>::propagate_on_container_copy_assignment::value` is `true`,
+the allocator of `*this` is replaced by a copy of the allocator of `x`;
+all elements in `*this` are either copy-assigned to, or destroyed;
+all elements in `x` are copied into `*this`, maintaining their relative order.<br/>
+_Returns_: `*this`;<br/>
 _Complexity:_ Linear in `size() + x.size()`.
