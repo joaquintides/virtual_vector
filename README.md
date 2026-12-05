@@ -623,12 +623,12 @@ the allocator of `*this` is move-assigned the allocator of `x`.
 Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
 Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`.
 * If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
- get_allocator() == x.get_allocator())` is `false`, All  elements in `x` are moved into `*this`, maintaining their relative order.
+ get_allocator() == x.get_allocator())` is `false`, all elements in `x` are moved into `*this`, maintaining their relative order.
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
 _Postconditions:_ If `this != &x`, `x.empty()` is `true`.<br/>
 _Returns_: `*this`;<br/>
-_Throws_: Nothing if `this == x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+_Throws_: Nothing if `this == &x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`.<br/>
 _Complexity:_ Linear in `size()`.
 If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
@@ -648,8 +648,9 @@ _Returns_: `*this`;
 
 _Preconditions:_ `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
-from `*first` and assignable from `*first`. No iterator in the range `[first, last]` dereferences to
-an element of `*this`.<br/>
+from `*first` and assignable from `*first`. 
+`[first, last)` is a valid range.
+The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Replaces elements in `*this` with a copy of `[first, last)`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
