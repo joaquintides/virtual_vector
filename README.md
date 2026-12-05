@@ -587,3 +587,15 @@ Otherwise constant.
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to `il`,  using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `il.size()`.
+
+`virtual_vector& operator=(const virtual_vector& x);`
+
+_Preconditions:_ `T`  is [`CopyInsertable`](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
+and [`CopyAssignable`](https://en.cppreference.com/w/cpp/named_req/CopyAssignable). <br/>
+_Effects:_ `*this` is assigned the same maximum capacity as `x`.
+If `std::allocator_traits<Allocator>::propagate_on_container_move_assignment::value` is `true`,
+the allocator of `*this` is replaced by a copy of the allocator of `x`.
+All elements in `*this` are either copy-assigned to, or destroyed.
+All elements in `x` are copied into `*this`, maintaining their relative order.
+<br/>
+_Complexity:_ Linear in `size() + x.size()`.
