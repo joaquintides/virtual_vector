@@ -398,7 +398,7 @@ public:
       const VirtualAllocator& al = VirtualAllocator());
   template</* container-compatible-range<T> */ R>
     virtual_vector(
-      size_type mc, std::from_range_t, R&& rg,
+      size_type mc, from_range_t, R&& rg,
       const VirtualAllocator& al = VirtualAllocator());
   virtual_vector(const virtual_vector& x);
   virtual_vector(virtual_vector&& x) noexcept;
@@ -545,14 +545,20 @@ _Complexity_: Linear in `n`.
 `    size_type mc, InputIterator first, InputIterator last,`<br/>
 `    const VirtualAllocator& al = VirtualAllocator());`
 
+_Preconditions:_ `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*first`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `[first, last)`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `std::distance(first, last)`.
 
 `template</* container-compatible-range<T> */ R>`<br/>
 `  virtual_vector(`<br/>
-`    size_type mc, std::from_range_t, R&& rg,`<br/>
+`    size_type mc, from_range_t, R&& rg,`<br/>
 `    const VirtualAllocator& al = VirtualAllocator());`
 
+_Preconditions:_ `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*std::ranges::begin(first)`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `rg`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `std::ranges::distance(rg)`.
 
@@ -649,9 +655,20 @@ _Returns_: `*this`;
 _Preconditions:_ `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first` and assignable from `*first`. 
-`[first, last)` is a valid range.
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Replaces elements in `*this` with a copy of `[first, last)`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
 _Complexity:_ Linear in `size() + std::distance(first, last)`.
+
+`template</* container-compatible-range<T> */ R>`<br/>
+`  void assign_range(R&& rg);`
+
+_Preconditions:_ `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*std::ranges::begin(first)` and assignable from `*std::ranges::begin(first)`. 
+The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
+_Effects_: Replaces elements in `*this` with a copy of `rg`.
+Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
+Each iterator in the range `rg` is dereferenced exactly once.<br/>
+_Complexity:_ Linear in `size() + std::ranges::distance(rg)`.
