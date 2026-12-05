@@ -769,7 +769,7 @@ _Remarks_: If an exception is thrown, there are no effects other than a possible
 
 _Effects_: Let `m` be `std::max(n, size())`:
 * If `m == 0`, reduces `capacity()` to zero.
-* If `0 < m && m <= capacity()`, tries to reduce `capacity()` to a value close to and not less than `m`.
+* If `0 < m && m <= capacity()`, tries to reduce `capacity()` to a value not less than `m`.
 * If `m > capacity()`, increases `capacity()` to a value not less than `m`.<br/>
 
 _Throws_: `std::length_error` if `n > max_size()`. Nothing if `capacity()` is preserved or reduced.<br/>
