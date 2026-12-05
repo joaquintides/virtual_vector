@@ -698,18 +698,18 @@ _Complexity_: Constant.
 
 #### Iterators
 
-`iterator               begin() noexcept;`<br/>
-`const_iterator         begin() const noexcept;`<br/>
-`const_iterator         cbegin() const noexcept;`
+`iterator       begin() noexcept;`<br/>
+`const_iterator begin() const noexcept;`<br/>
+`const_iterator cbegin() const noexcept;`
 
 _Returns_: An iterator to the first element of `*this`.<br/>
 _Complexity_: Constant.
 
-`iterator               end() noexcept;`<br/>
-`const_iterator         end() const noexcept;`<br/>
-`const_iterator         cend() const noexcept;`
+`iterator       end() noexcept;`<br/>
+`const_iterator end() const noexcept;`<br/>
+`const_iterator cend() const noexcept;`
 
-_Returns_: A value of the past-the-end iterator for `*this`.<br/>
+_Returns_: The past-the-end iterator for `*this`.<br/>
 _Complexity_: Constant.
 
 `reverse_iterator       rbegin() noexcept;`<br/>
@@ -728,3 +728,37 @@ _Complexity_: Constant.
 
 #### Capacity
 
+`bool empty() const noexcept;`
+
+_Returns_: `begin() == end()`.<br/>
+_Complexity_: Constant.
+
+`size_type size() const noexcept;`
+
+_Returns_: `std::distance(begin(), end())`.<br/>
+_Complexity_: Constant.
+
+`size_type max_size() const noexcept;`
+
+_Returns_: The maximum capacity assigned to `*this`.<br/>
+_Complexity_: Constant.<br/>
+_Remarks_: All `virtual_vector` operations trying to grow `*this` to a size greater than `max_size()` are guaranteed to throw.
+
+`size_type capacity() const noexcept;`
+
+_Returns_: The total number of elements that `*this` can hold without requiring allocation of more memory.<br/>
+_Complexity_: Constant.
+
+`void resize(size_type n);`
+
+_Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/cpp/named_req/DefaultInsertable) into `virtual_vector`.<br/>
+_Effects_: If `n < size()` , erases the last `size() - n` elements from `*this`.
+Otherwise, appends `n - size()` default-inserted elements to `*this`.<br/>
+_Remarks_: If an exception is thrown, there are no effects.
+
+`void resize(size_type n, const T& x);`
+
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/cpp/named_req/CopyInsertable) into `virtual_vector`.<br/>
+_Effects_: If `n < size()` , erases the last `size() - n` elements from `*this`.
+Otherwise, appends `n - size()` copies of `x` to `*this`.<br/>
+_Remarks_: If an exception is thrown, there are no effects.
