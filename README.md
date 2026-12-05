@@ -746,19 +746,19 @@ _Remarks_: All `virtual_vector` operations trying to grow `*this` to a size grea
 
 `size_type capacity() const noexcept;`
 
-_Returns_: The total number of elements that `*this` can hold without requiring allocation of more memory.<br/>
+_Returns_: The total number of elements that `*this` can hold without without acquiring additional storage.<br/>
 _Complexity_: Constant.
 
 `void resize(size_type n);`
 
 _Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/cpp/named_req/DefaultInsertable) into `virtual_vector`.<br/>
-_Effects_: If `n < size()` , erases the last `size() - n` elements from `*this`.
+_Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
 Otherwise, appends `n - size()` default-inserted elements to `*this`.<br/>
-_Remarks_: If an exception is thrown, there are no effects.
+_Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
 
 `void resize(size_type n, const T& x);`
 
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/cpp/named_req/CopyInsertable) into `virtual_vector`.<br/>
-_Effects_: If `n < size()` , erases the last `size() - n` elements from `*this`.
+_Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
 Otherwise, appends `n - size()` copies of `x` to `*this`.<br/>
-_Remarks_: If an exception is thrown, there are no effects.
+_Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
