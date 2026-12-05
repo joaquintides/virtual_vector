@@ -424,7 +424,7 @@ public:
     void assign_range(R&& rg);
   void assign(size_type n, const T& x);
   void assign(std::initializer_list<T> il);
-  allocator_type get_allocator() const noexcept { return al(); }
+  allocator_type get_allocator() const noexcept;
 
   // iterators
   iterator               begin() noexcept;
@@ -672,3 +672,24 @@ _Effects_: Replaces elements in `*this` with a copy of `rg`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `rg` is dereferenced exactly once.<br/>
 _Complexity:_ Linear in `size() + std::ranges::distance(rg)`.
+
+`void assign(size_type n, const T& x);`
+
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
+and [CopyAssignable](https://en.cppreference.com/cpp/named_req/CopyAssignable).
+`x` is not a reference into `*this`.<br/>
+_Effects_: Replaces elements in `*this` with `n`copies of `t`.
+Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.<br/>
+_Complexity:_ Linear in `size() + n`.
+
+`void assign(std::initializer_list<T> il);`
+
+_Effects:_ Equivalent to:
+```cpp
+assign(il.begin(), il.end());
+```
+
+`allocator_type get_allocator() const noexcept;`
+
+_Returns_: A copy of the internal virtual allocator used by `*this`.<br/>
+_Complexity_: Constant.
