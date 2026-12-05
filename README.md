@@ -628,6 +628,8 @@ Pointers and references to the elements of `x` and iterators into `x` are invali
 
 _Postconditions:_ If `this != &x`, `x.empty()` is `true`.<br/>
 _Returns_: `*this`;<br/>
+_Throws_: Nothing if `this == x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ get_allocator() == x.get_allocator())` is `true`.<br/>
 _Complexity:_ Linear in `size()`.
 If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())`
@@ -640,3 +642,15 @@ _Effects:_ Equivalent to:
 assign(il.begin(), il.end());
 ```
 _Returns_: `*this`;
+
+`template<typename InputIterator>`<br/>
+`  void assign(InputIterator first, InputIterator last);`
+
+_Preconditions:_ `T` is 
+[EmplaceConstructibie](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*first` and assignable from `*first`. No iterator in the range `[first, last]` dereferences to
+an element of `*this`.<br/>
+_Effects_: Replaces elements in `*this` with a a copy of `[first, last)`.
+Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
+Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
+_Complexity:_ Linear in `std::distance(first, last)`.
