@@ -521,7 +521,7 @@ whereas all const member functions and associated functions taking
 ` size_type mc, const VirtualAllocator& al = VirtualAllocator());`
 
 _Effects_: Constructs an empty `virtual_vector`, using the specified maximum capacity and virtual allocator.<br/>
-_Throws_: Nothing if `n == 0`.<br/>
+_Throws_: Nothing if `mc == 0`.<br/>
 _Complexity_: Constant.
 
 `virtual_vector(`<br/>
@@ -647,10 +647,10 @@ _Returns_: `*this`;
 `  void assign(InputIterator first, InputIterator last);`
 
 _Preconditions:_ `T` is 
-[EmplaceConstructibie](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first` and assignable from `*first`. No iterator in the range `[first, last]` dereferences to
 an element of `*this`.<br/>
-_Effects_: Replaces elements in `*this` with a a copy of `[first, last)`.
+_Effects_: Replaces elements in `*this` with a copy of `[first, last)`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
-_Complexity:_ Linear in `std::distance(first, last)`.
+_Complexity:_ Linear in `size() + std::distance(first, last)`.
