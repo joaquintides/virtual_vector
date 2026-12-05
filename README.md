@@ -613,18 +613,19 @@ _Preconditions:_ When `(allocator_traits<VirtualAllocator>::propagate_on_contain
 is `false`, `T` is [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [`MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects:_ Does nothing if `this == &x`. Otherwise: 
-* Each element in `*this` is either move-assigned to, or destroyed.
+* `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
 the allocator of `*this` is move-assigned the allocator of `x`.
+* All element in `*this` are either move-assigned to, or destroyed.
 * If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`, the internal storage of `x` is moved into `*this`.
 Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
 Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`.
-* If `(allocator_traits<Allocator>::propagate_on_container_move_assignment::value ||
- get_allocator() == x.get_allocator())` is `false`, each element in `x` is moved into `*this` in their original order.
+* If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ get_allocator() == x.get_allocator())` is `false`, All  element in `x` are moved into `*this`, maintaining their relative order..
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
-_Postconditions:_ `x.empty()` is `true`.<br/>
+_Postconditions:_ If `this != &x`, `x.empty()` is `true`.<br/>
 _Returns_: `*this`;<br/>
 _Complexity:_ Linear in `size()`.
 If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
