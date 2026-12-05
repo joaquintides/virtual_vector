@@ -567,8 +567,8 @@ _Complexity_: Linear in `x.size()`.
 `virtual_vector(`<br/>
 ` virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);`
 
-_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` must
-the [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`.<br/>
+_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` is
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`.<br/>
 _Effects:_ Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
 When the first overload is called, or the second overload is called and `al == x.get_allocator()` is true,
 the internal storage of `x` is moved into `*this`.
@@ -592,10 +592,41 @@ _Complexity_: Linear in `il.size()`.
 
 _Preconditions:_ `T`  is [`CopyInsertable`](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
 and [`CopyAssignable`](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
-_Effects:_ Does nothing if `this == &x`. Otherwise: `*this` is assigned the same maximum capacity as `x`;
-if `std::allocator_traits<VirtualAllocator>::propagate_on_container_copy_assignment::value` is `true`,
-the allocator of `*this` is replaced by a copy of the allocator of `x`;
-all elements in `*this` are either copy-assigned to, or destroyed;
-all elements in `x` are copied into `*this`, maintaining their relative order.<br/>
+_Effects:_ Does nothing if `this == &x`. Otherwise:
+* `*this` is assigned the same maximum capacity as `x`.
+* If `std::allocator_traits<VirtualAllocator>::propagate_on_container_copy_assignment::value` is `true`,
+the allocator of `*this` is copy-assigned the allocator of `x`.
+* All elements in `*this` are either copy-assigned to, or destroyed.
+* All elements in `x` are copied into `*this`, maintaining their relative order.
+
 _Returns_: `*this`;<br/>
 _Complexity:_ Linear in `size() + x.size()`.
+
+`virtual_vector& operator=(virtual_vector&& x)`<br/>
+`  noexcept(`<br/>
+`    std::allocator_traits<VirtualAllocator>::`<br/>
+`      propagate_on_container_move_assignment::value ||`<br/>
+`    std::allocator_traits<VirtualAllocator>::is_always_equal::value);`
+      
+_Preconditions:_ When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ allocator_traits<VirtualAllocator>::is_always_equal::value)`
+is `false`, `T` is [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
+and [`MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+_Effects:_ Does nothing if `this == &x`. Otherwise: 
+* Each element in `*this` is either move-assigned to, or destroyed.
+* If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
+the allocator of `*this` is move-assigned the allocator of `x`.
+* If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ get_allocator() == x.get_allocator())` is `true`, the internal storage of `x` is moved into `*this`.
+Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
+Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`.
+* If `(allocator_traits<Allocator>::propagate_on_container_move_assignment::value ||
+ get_allocator() == x.get_allocator())` is `false`, each element in `x` is moved into `*this` in their original order.
+Pointers and references to the elements of `x` and iterators into `x` are invalidated.
+
+_Postconditions:_ `x.empty()` is `true`.<br/>
+_Returns_: `*this`;<br/>
+_Complexity:_ Linear in `size()`.
+If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ get_allocator() == x.get_allocator())`
+is `false`, also linear in `x.size()`.
