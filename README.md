@@ -746,7 +746,7 @@ _Remarks_: All `virtual_vector` operations trying to grow `*this` to a size grea
 
 `size_type capacity() const noexcept;`
 
-_Returns_: The total number of elements that `*this` can hold without without acquiring additional storage.<br/>
+_Returns_: The total number of elements that `*this` can hold without acquiring additional storage.<br/>
 _Complexity_: Constant.
 
 `void resize(size_type n);`
@@ -754,6 +754,7 @@ _Complexity_: Constant.
 _Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/cpp/named_req/DefaultInsertable) into `virtual_vector`.<br/>
 _Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
 Otherwise, appends `n - size()` default-inserted elements to `*this`.<br/>
+_Complexity_: Linear in the number of elements inserted or erased.<br/>
 _Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
 
 `void resize(size_type n, const T& x);`
@@ -761,4 +762,18 @@ _Remarks_: If an exception is thrown, there are no effects other than a possible
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/cpp/named_req/CopyInsertable) into `virtual_vector`.<br/>
 _Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
 Otherwise, appends `n - size()` copies of `x` to `*this`.<br/>
+_Complexity_: Linear in the number of elements inserted or erased.<br/>
 _Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
+
+`void reserve(size_type n);`
+
+_Effects_: Let `m` be `std::max(n, size())`. If `m <= capacity()`, reduces `capacity()` to a value not less than `m`, or exactly zero if `m == 0`; otherwise, increases `capacity()` to a value not less than `m`.<br/>
+_Throws_: `std::length_error`if `n > max_size()`. Nothing if `n == capacity()`.<br/>
+_Complexity_: Constant.<br/>
+
+`void shrink_to_fit();`
+
+_Effects:_ Equivalent to:
+```cpp
+reserve(size());
+```
