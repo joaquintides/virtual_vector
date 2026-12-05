@@ -631,3 +631,11 @@ _Complexity:_ Linear in `size()`.
 If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())`
 is `false`, also linear in `x.size()`.
+
+`virtual_vector& operator=(std::initializer_list<T> il);`
+
+_Effects:_ Equivalent to:
+```cpp
+assign(il.begin(), il.end());
+```
+_Returns_: `*this`;
