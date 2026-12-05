@@ -558,7 +558,7 @@ _Complexity_: Linear in `std::distance(first, last)`.
 
 _Preconditions:_ `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
-from `*std::ranges::begin(first)`.<br/>
+from `*std::ranges::begin(rg)`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `rg`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `std::ranges::distance(rg)`.
 
@@ -666,7 +666,7 @@ _Complexity:_ Linear in `size() + std::distance(first, last)`.
 
 _Preconditions:_ `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
-from `*std::ranges::begin(first)` and assignable from `*std::ranges::begin(first)`. 
+from `*std::ranges::begin(rg)` and assignable from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Replaces elements in `*this` with a copy of `rg`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
