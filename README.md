@@ -26,6 +26,8 @@ spikes associated with reallocation.
     * [Synopsis](#synopsis-1)
     * [Description](#description-1)
     * [Constructors, copy and assignment](#constructors-copy-and-assignment)
+    * [Iterators](#iterators)
+    * [Capacity](#capacity)
 
 ## Introduction
 
@@ -678,7 +680,7 @@ _Complexity:_ Linear in `size() + std::ranges::distance(rg)`.
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
 and [CopyAssignable](https://en.cppreference.com/cpp/named_req/CopyAssignable).
 `x` is not a reference into `*this`.<br/>
-_Effects_: Replaces elements in `*this` with `n`copies of `t`.
+_Effects_: Replaces elements in `*this` with `n` copies of `x`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.<br/>
 _Complexity:_ Linear in `size() + n`.
 
@@ -693,3 +695,36 @@ assign(il.begin(), il.end());
 
 _Returns_: A copy of the internal virtual allocator used by `*this`.<br/>
 _Complexity_: Constant.
+
+#### Iterators
+
+`iterator               begin() noexcept;`<br/>
+`const_iterator         begin() const noexcept;`<br/>
+`const_iterator         cbegin() const noexcept;`
+
+_Returns_: An iterator to the first element of `*this`.<br/>
+_Complexity_: Constant.
+
+`iterator               end() noexcept;`<br/>
+`const_iterator         end() const noexcept;`<br/>
+`const_iterator         cend() const noexcept;`
+
+_Returns_: A value of the past-the-end iterator for `*this`.<br/>
+_Complexity_: Constant.
+
+`reverse_iterator       rbegin() noexcept;`<br/>
+`const_reverse_iterator rbegin() const noexcept;`<br/>
+`const_reverse_iterator crbegin() const noexcept;`
+
+_Returns_: `reverse_iterator(end())` (first function). `const_reverse_iterator(end())` (second and third functions).<br/>
+_Complexity_: Constant.
+
+`reverse_iterator       rend() noexcept;`<br/>
+`const_reverse_iterator rend() const noexcept;`<br/>
+`const_reverse_iterator crend() const noexcept;`
+
+_Returns_: `reverse_iterator(begin())` (first function). `const_reverse_iterator(begin())` (second and third functions).<br/>
+_Complexity_: Constant.
+
+#### Capacity
+
