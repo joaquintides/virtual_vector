@@ -616,13 +616,13 @@ _Effects:_ Does nothing if `this == &x`. Otherwise:
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
 the allocator of `*this` is move-assigned the allocator of `x`.
-* All element in `*this` are either move-assigned to, or destroyed.
+* All elements in `*this` are either move-assigned to, or destroyed.
 * If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`, the internal storage of `x` is moved into `*this`.
 Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
 Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`.
 * If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
- get_allocator() == x.get_allocator())` is `false`, All  element in `x` are moved into `*this`, maintaining their relative order..
+ get_allocator() == x.get_allocator())` is `false`, All  elements in `x` are moved into `*this`, maintaining their relative order.
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
 _Postconditions:_ If `this != &x`, `x.empty()` is `true`.<br/>
