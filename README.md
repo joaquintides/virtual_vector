@@ -502,6 +502,30 @@ public:
   void clear() noexcept;
 };
 
+template<typename Size, typename InputIterator>
+  virtual_vector(Size, InputIterator, InputIterator)
+    -> virtual_vector<
+      typename std::iterator_traits<InputIterator>::value_type>;
+
+template<typename Size, typename InputIterator, typename VirtualAllocator>
+  virtual_vector(Size, InputIterator, InputIterator, VirtualAllocator)
+    -> virtual_vector<
+      typename std::iterator_traits<InputIterator>::value_type,
+      VirtualAllocator>;
+
+template<typename Size, typename T, typename VirtualAllocator>
+  virtual_vector(Size, std::initializer_list<T>, VirtualAllocator)
+    -> virtual_vector<T, VirtualAllocator>;
+
+template<typename Size, std::ranges::input_range R>
+  virtual_vector(Size, from_range_t, R&&)
+    -> virtual_vector<std::ranges::range_value_t<R>>;
+
+template<
+  typename Size, std::ranges::input_range R, typename VirtualAllocator>
+  virtual_vector(Size, from_range_t, R&&, VirtualAllocator)
+    -> virtual_vector<std::ranges::range_value_t<R>, VirtualAllocator>;
+
 } // namespace container
 } // namespace boost
 ```
