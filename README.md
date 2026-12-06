@@ -902,7 +902,7 @@ _Returns_: An iterator that points to the new element.
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable) into `virtual_vector`
 and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable). <br/>
 _Effects_: Inserts `n` copies of `x` before `pos`. 
-Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
+If `n != 0`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
 (Note: `x` can be a reference to an element of `*this`.)<br/>
 _Returns_: An iterator that points to the first element newly inserted into `*this`, or `pos` if `n == 0`.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + n`.
@@ -925,3 +925,19 @@ If `first != last`, invalidates pointers, references and iterators at or after t
 _Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + std::distance(first, last)`.
 
+`template</* container-compatible-range<T> */ R>`<br/>
+`  iterator insert_range(const_iterator pos, R&& rg);`
+
+_Preconditions_: `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*std::ranges::begin(rg)`, assignable from `*std::ranges::begin(rg)`,
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`,
+[MoveConstructible](https://en.cppreference.com/w/cpp/named_req/MoveConstructible),
+[MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable),
+and [Swappable](https://en.cppreference.com/cpp/named_req/Swappable).
+The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
+_Effects_: Inserts elements constructed from the values spanned by `rg` before `pos`.
+Each iterator in the range `rg` is dereferenced exactly once.
+If `rg` is not empty, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
+_Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `rg` is empty.<br/>
+_Complexity_: Linear in `std::distance(pos, end()) + std::ranges::distance(rg)`.
