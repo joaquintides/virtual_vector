@@ -31,6 +31,7 @@ spikes associated with reallocation.
     * [Element access](#element-access)
     * [Data access](#data-access)
     * [Modifiers](#modifiers)
+    * [Swap](#swap)
 
 ## Introduction
 
@@ -995,3 +996,16 @@ _Effects_: Destroys all elements in `*this`.
 If `empty()` is `false`, invalidates all references and pointers to elements of `*this`
 and all iterators into `*this`, including the past-the-end iterator.<br/>
 _Complexity_: Linear in `size()`.
+
+#### Swap
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  void swap(`<br/>
+`    virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    virtual_vector<T, VirtualAllocator>& y)`<br/>
+`    noexcept(noexcept(x.swap(y)));`
+
+_Effects_: Equivalent to:
+```cpp
+x.swap(y);
+```
