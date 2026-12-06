@@ -550,7 +550,7 @@ _Complexity_: Linear in `n`.
 `    size_type mc, InputIterator first, InputIterator last,`<br/>
 `    const VirtualAllocator& al = VirtualAllocator());`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `[first, last)`, using the specified maximum capacity and virtual allocator.<br/>
@@ -561,7 +561,7 @@ _Complexity_: Linear in `std::distance(first, last)`.
 `    size_type mc, from_range_t, R&& rg,`<br/>
 `    const VirtualAllocator& al = VirtualAllocator());`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*std::ranges::begin(rg)`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `rg`, using the specified maximum capacity and virtual allocator.<br/>
@@ -579,17 +579,17 @@ _Complexity_: Linear in `x.size()`.
 `virtual_vector(`<br/>
 ` virtual_vector&& x, const std::type_identity_t<VirtualAllocator>& al);`
 
-_Preconditions:_ For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` is
+_Preconditions_: For the second overload, when `std::allocator_traits<VirtualAllocator>::is_always_equal::value` is `false`, `T` is
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`.<br/>
-_Effects:_ Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
+_Effects_: Constructs a `virtual_vector` using the same maximum capacity as `x`, and an allocator move-constructed from that of `x` (first overload) or `al` (second overload).<br/>
 When the first overload is called, or the second overload is called and `al == x.get_allocator()` is true,
 the internal storage of `x` is moved into `*this`.
 Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
 Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`. <br/>
 If the second overload is called and `al == x.get_allocator()` is `false`, each element in `x` is moved into `*this` in their original order.
 Pointers and references to the elements of `x` and iterators into `x` are invalidated. <br/>
-_Postconditions:_ `x.empty()` is `true`.<br/>
-_Complexity:_ If the second overload is called and `al == x.get_allocator()` is `false`, linear in `x.size()`.
+_Postconditions_: `x.empty()` is `true`.<br/>
+_Complexity_: If the second overload is called and `al == x.get_allocator()` is `false`, linear in `x.size()`.
 Otherwise constant.
 
 `virtual_vector(`<br/>
@@ -602,9 +602,9 @@ _Complexity_: Linear in `il.size()`.
 
 `virtual_vector& operator=(const virtual_vector& x);`
 
-_Preconditions:_ `T`  is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
+_Preconditions_: `T`  is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
 and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
-_Effects:_ Does nothing if `this == &x`. Otherwise:
+_Effects_: Does nothing if `this == &x`. Otherwise:
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_copy_assignment::value` is `true`,
 the allocator of `*this` is copy-assigned the allocator of `x`.
@@ -612,7 +612,7 @@ the allocator of `*this` is copy-assigned the allocator of `x`.
 * All elements in `x` are copied into `*this`, maintaining their relative order.
 
 _Returns_: `*this`;<br/>
-_Complexity:_ Linear in `size() + x.size()`.
+_Complexity_: Linear in `size() + x.size()`.
 
 `virtual_vector& operator=(virtual_vector&& x)`<br/>
 `  noexcept(`<br/>
@@ -620,11 +620,11 @@ _Complexity:_ Linear in `size() + x.size()`.
 `      propagate_on_container_move_assignment::value ||`<br/>
 `    std::allocator_traits<VirtualAllocator>::is_always_equal::value);`
       
-_Preconditions:_ When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+_Preconditions_: When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  allocator_traits<VirtualAllocator>::is_always_equal::value)`
 is `false`, `T` is [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
-_Effects:_ Does nothing if `this == &x`. Otherwise: 
+_Effects_: Does nothing if `this == &x`. Otherwise: 
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
 the allocator of `*this` is move-assigned the allocator of `x`.
@@ -637,18 +637,18 @@ Iterators into `x` will continue to be valid, but they now behave as iterators i
  get_allocator() == x.get_allocator())` is `false`, all elements in `x` are moved into `*this`, maintaining their relative order.
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
-_Postconditions:_ If `this != &x`, `x.empty()` is `true`.<br/>
+_Postconditions_: If `this != &x`, `x.empty()` is `true`.<br/>
 _Returns_: `*this`;<br/>
 _Throws_: Nothing if `this == &x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`.<br/>
-_Complexity:_ Linear in `size()`.
+_Complexity_: Linear in `size()`.
 If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())`
 is `false`, also linear in `x.size()`.
 
 `virtual_vector& operator=(std::initializer_list<T> il);`
 
-_Effects:_ Equivalent to:
+_Effects_: Equivalent to:
 ```cpp
 assign(il.begin(), il.end());
 ```
@@ -657,26 +657,26 @@ _Returns_: `*this`;
 `template<typename InputIterator>`<br/>
 `  void assign(InputIterator first, InputIterator last);`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first` and assignable from `*first`. 
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Replaces elements in `*this` with a copy of `[first, last)`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
-_Complexity:_ Linear in `size() + std::distance(first, last)`.
+_Complexity_: Linear in `size() + std::distance(first, last)`.
 
 `template</* container-compatible-range<T> */ R>`<br/>
 `  void assign_range(R&& rg);`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*std::ranges::begin(rg)` and assignable from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Replaces elements in `*this` with a copy of `rg`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `rg` is dereferenced exactly once.<br/>
-_Complexity:_ Linear in `size() + std::ranges::distance(rg)`.
+_Complexity_: Linear in `size() + std::ranges::distance(rg)`.
 
 `void assign(size_type n, const T& x);`
 
@@ -685,11 +685,11 @@ and [CopyAssignable](https://en.cppreference.com/cpp/named_req/CopyAssignable).
 `x` is not a reference into `*this`.<br/>
 _Effects_: Replaces elements in `*this` with `n` copies of `x`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.<br/>
-_Complexity:_ Linear in `size() + n`.
+_Complexity_: Linear in `size() + n`.
 
 `void assign(std::initializer_list<T> il);`
 
-_Effects:_ Equivalent to:
+_Effects_: Equivalent to:
 ```cpp
 assign(il.begin(), il.end());
 ```
@@ -828,13 +828,13 @@ _Complexity_: Constant.
 `template<typename... Args>`<br/>
 `  reference emplace_back(Args&&... args);`
 
-_Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
-_Effects:_ Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
+_Preconditions_: `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
+_Effects_: Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
 If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
 Invalidates the past-the-end iterator.<br/>
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
-_Returns:_ `back()`.<br/>
-_Complexity:_ Constant. Exactly one object of type `T` is constructed.
+_Returns_: `back()`.<br/>
+_Complexity_: Constant. Exactly one object of type `T` is constructed.
 
 `void push_back(const T& x);`<br/>
 
@@ -853,26 +853,26 @@ emplace_back(std::move(x));
 `template</* container-compatible-range<T> */ R>`<br/>
 `  void append_range(R&& rg);`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Appends elements constructed from the values spanned by `rg`.
 Each iterator in the range `rg` is dereferenced exactly once.
 Invalidates the past-the-end iterator.<br/>
-_Complexity:_ Linear in `std::ranges::distance(rg)`.
+_Complexity_: Linear in `std::ranges::distance(rg)`.
 
 `void pop_back();`
 
 _Preconditions_: `empty()` is `false`.<br/>
 _Effects_: Erases the last element. Invalidates iterators to the last element and the past-the-end iterator.<br/>
 _Throws_: Nothing.<br/>
-_Complexity:_ Constant.
+_Complexity_: Constant.
 
 `template<typename... Args>`<br/>
 `  iterator emplace(const_iterator pos, Args&&... args);`
 
-_Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`,
+_Preconditions_: `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`,
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects_: Inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.
@@ -897,11 +897,22 @@ emplace(pos, std::move(x));
 ```
 _Returns_: An iterator that points to the new element.
 
+`iterator insert(const_iterator pos, size_type n, const T& x);`
+
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable) into `virtual_vector`,
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
+and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+_Effects_: Inserts `n` copies of `x` before `pos`. 
+Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
+(Note: `x` can be a reference to an element of `*this`.)<br/>
+_Returns_: An iterator that points to the first element newly inserted into `*this`, or `pos` if `n == 0`.<br/>
+_Complexity_: Linear in `std::distance(pos, end()) + n`.
+
 `template<typename InputIterator>`<br/>
 `  iterator insert(`<br/>
 `    const_iterator pos, InputIterator first, InputIterator last);`
 
-_Preconditions:_ `T` is 
+_Preconditions_: `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first`, assignable from `*first`,
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`,
@@ -913,4 +924,5 @@ _Effects_: Inserts copies of elements of `[first, last)` before `pos`.
 Each iterator in the range `[first, last)` is dereferenced exactly once.
 If `first != last`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
-_Complexity:_ Linear in `std::distance(pos, end()) + std::distance(first, last)`.
+_Complexity_: Linear in `std::distance(pos, end()) + std::distance(first, last)`.
+
