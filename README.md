@@ -1020,9 +1020,10 @@ x.swap(y);
 
 _Effects_: Equivalent to:
 ```cpp
- x.erase(std::remove(x.begin(), x.end(), value), x.end());
+const auto old_size = x.size();
+x.erase(std::remove(x.begin(), x.end(), value), x.end());
+return old_size - x.size();
 ```
-_Returns_: The number of elements erased.
 
 `template<typename T, typename VirtualAllocator, typename Pred>`<br/>
 `  typename virtual_vector<T, VirtualAllocator>::size_type`<br/>
@@ -1030,9 +1031,10 @@ _Returns_: The number of elements erased.
 
 _Effects_: Equivalent to:
 ```cpp
- x.erase(std::remove_if(x.begin(), x.end(), pred), x.end());
+const auto old_size = x.size();
+x.erase(std::remove_if(x.begin(), x.end(), pred), x.end());
+return old_size - x.size();
 ```
-_Returns_: The number of elements erased.
 
 #### Comparison
 
@@ -1044,3 +1046,13 @@ _Returns_: The number of elements erased.
 _Preconditions_: `T` is [EqualityComparable](https://en.cppreference.com/cpp/named_req/EqualityComparable).<br/>
 _Returns_: `std::equal(x.begin(), x.end(), y.begin(), y.end())`.<br/>
 _Complexity_: Constant if `x.size() != y.size()`, linear in `x.size()` otherwise.
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  bool operator!=(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
+
+_Effects_: Equivalent to:
+```cpp
+return !(x == y);
+```
