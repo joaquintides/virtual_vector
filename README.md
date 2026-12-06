@@ -30,6 +30,7 @@ spikes associated with reallocation.
     * [Capacity](#capacity)
     * [Element access](#element-access)
     * [Data access](#data-access)
+    * [Modifiers](#modifiers)
 
 ## Introduction
 
@@ -450,7 +451,7 @@ public:
   size_type max_size() const noexcept;
   size_type capacity() const noexcept;
   void      resize(size_type n);
-  void      resize(size_type n, const T& v);
+  void      resize(size_type n, const T& x);
   void      reserve(size_type n);
   void      shrink_to_fit();
 
@@ -471,8 +472,8 @@ public:
   // modifiers
   template<typename... Args>
     reference emplace_back(Args&&... args);
-  void push_back(const T& v);
-  void push_back(T&& v);
+  void push_back(const T& x);
+  void push_back(T&& x);
   template</* container-compatible-range<T> */ R>
     void append_range(R&& rg);
   void pop_back();
@@ -811,7 +812,7 @@ _Complexity_: Constant.
 `const_reference back() const;`
 
 _Preconditions_: `empty()` is `false`.<br/>
-_Returns_: `*(begin() - 1)`.<br/>
+_Returns_: `*(end() - 1)`.<br/>
 _Complexity_: Constant.
 
 #### Data access
@@ -821,3 +822,15 @@ _Complexity_: Constant.
 
 _Returns_: A pointer `p` such that the range `[p, p + size())` has the same span as `[begin(), end())`. <br/>
 _Complexity_: Constant.
+
+#### Modifiers
+
+`template<typename... Args>`<br/>
+`  reference emplace_back(Args&&... args);`
+
+_Preconditions:_ T is [`EmplaceConstructible`](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
+_Effects:_ Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
+If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
+(Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
+_Returns:_ `back()`.<br/>
+_Complexity:_ Constant. Exactly one object of type `T` is constructed.
