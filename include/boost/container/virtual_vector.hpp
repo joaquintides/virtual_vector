@@ -505,7 +505,7 @@ public:
     h_ = al().resize(h_, max_capacity_, (std::max)(size_, n));
   }
 
-  void shrink_to_fit() { reserve(size_); }
+  void shrink_to_fit() noexcept { reserve(size_); }
 
   reference       operator[](size_type n)
                   { return data_ptr()[static_cast<difference_type>(n)]; }
