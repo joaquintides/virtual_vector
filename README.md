@@ -602,8 +602,8 @@ _Complexity_: Linear in `il.size()`.
 
 `virtual_vector& operator=(const virtual_vector& x);`
 
-_Preconditions:_ `T`  is [`CopyInsertable`](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
-and [`CopyAssignable`](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
+_Preconditions:_ `T`  is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
+and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
 _Effects:_ Does nothing if `this == &x`. Otherwise:
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_copy_assignment::value` is `true`,
@@ -622,8 +622,8 @@ _Complexity:_ Linear in `size() + x.size()`.
       
 _Preconditions:_ When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  allocator_traits<VirtualAllocator>::is_always_equal::value)`
-is `false`, `T` is [`MoveInsertable`](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
-and [`MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+is `false`, `T` is [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
+and [MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects:_ Does nothing if `this == &x`. Otherwise: 
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
@@ -828,7 +828,7 @@ _Complexity_: Constant.
 `template<typename... Args>`<br/>
 `  reference emplace_back(Args&&... args);`
 
-_Preconditions:_ `T` is [`EmplaceConstructible`](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
+_Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
 _Effects:_ Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
 If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
@@ -863,7 +863,16 @@ _Complexity:_ Linear in `std::ranges::distance(rg)`.
 `void pop_back();`
 
 _Preconditions_: `empty()` is `false`.<br/>
-_Effects_: Equivalent to:
-```cpp
-erase(end() - 1);
-```
+_Effects_: Erases the last element.<br/>
+_Throws_: Nothing.<br/>
+_Complexity:_ Constant.
+
+`template<typename... Args>`<br/>
+`  iterator emplace(const_iterator pos, Args&&... args);`
+
+_Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`,
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
+and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+_Effects_: Move-inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.<br/>
+_Returns_: An iterator that points to the new element.<br/>
+_Complexity_: Linear in `std::distance(pos, end())`.
