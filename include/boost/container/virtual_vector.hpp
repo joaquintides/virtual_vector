@@ -899,7 +899,12 @@ private:
                mid = data_ptr() + static_cast<difference_type>(size_);
     append_impl(
       std::move(first), std::move(last), construct_, std::false_type{});
-    std::rotate(p, mid, data_ptr() + static_cast<difference_type>(size_));
+    /* We unlift to plain T*s in the call to std::rotate so that the 
+     * requirement is T swappability rather than pointer value-swappability.
+     */
+    std::rotate(
+      boost::to_address(p), boost::to_address(mid),
+      boost::to_address(data_ptr() + static_cast<difference_type>(size_)));
     return {p};
   }
 
