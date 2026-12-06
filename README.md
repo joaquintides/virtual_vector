@@ -971,3 +971,17 @@ _Returns_: An iterator that points to the element pointed to by `last` prior to 
 or `end()` if such element does not exist.<br/>
 _Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.<br/>
 _Complexity_: Linear in `std::distance(first, end())`.
+
+
+`void swap(virtual_vector& x)`<br/>
+`  noexcept(`<br/>
+`    std::allocator_traits<VirtualAllocator>::`<br/>
+`      propagate_on_container_swap::value ||`<br/>
+`    std::allocator_traits<VirtualAllocator>::is_always_equal::value);`
+
+_Preconditions_: `std::allocator_traits<VirtualAllocator>::propagate_on_container_swap::value` is `true`
+or `get_allocator() == x.get_allocator()`.<br/>
+_Effects_: Exchanges the contents, maximum capacity and capacity() of `*this` with those of `x`.
+If `std::allocator_traits<VirtualAllocator>::propagate_on_container_swap::value` is `true`, swaps the allocators of `*this` and `x`.<br/>
+_Throws_: Nothing.<br/>
+_Complexity_: Constant.
