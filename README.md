@@ -904,13 +904,12 @@ _Returns_: An iterator that points to the new element.
 _Preconditions:_ `T` is 
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first`, assignable from `*first`,
-[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
-and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
-If `InputIterator` does not meet the
-[LegacyForwardIterator](https://en.cppreference.com/cpp/named_req/ForwardIterator) requirements,
-`T` is [Swappable](https://en.cppreference.com/cpp/named_req/Swappable).
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`,
+[MoveConstructible](https://en.cppreference.com/w/cpp/named_req/MoveConstructible),
+[MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable),
+and [Swappable](https://en.cppreference.com/cpp/named_req/Swappable).
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
-_Effects_: Inserts copies of elements of  `[first, last)` before `pos`.
+_Effects_: Inserts copies of elements of `[first, last)` before `pos`.
 Each iterator in the range `[first, last)` is dereferenced exactly once.
 If `first != last`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
