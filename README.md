@@ -919,7 +919,7 @@ from `*first`, assignable from `*first`,
 [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable),
 and [Swappable](https://en.cppreference.com/cpp/named_req/Swappable).
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
-_Effects_: Inserts copies of elements of `[first, last)` before `pos`.
+_Effects_: Inserts elements constructed from the values spanned by `[first, last)` before `pos`.
 Each iterator in the range `[first, last)` is dereferenced exactly once.
 If `first != last`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `first == last`.<br/>
@@ -957,5 +957,6 @@ _Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named
 _Effects_: Erases the element pointed to by `pos`.
 Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the element immediately following `pos` prior to the element being erased, 
-or `end()` is such element does not exist.<br/>
+or `end()` if such element does not exist.<br/>
+_Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.
 _Complexity_: Linear in `std::distance(pos, end())`.
