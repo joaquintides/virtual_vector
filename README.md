@@ -876,7 +876,7 @@ _Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects_: Inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.
-Invalidates pointers and references at or after the insertion point, including the past-the-end iterator.<br/> 
+Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
 _Returns_: An iterator that points to the new element.<br/>
 _Complexity_: Linear in `std::distance(pos, end())`.
@@ -906,9 +906,12 @@ _Preconditions:_ `T` is
 from `*first`, assignable from `*first`,
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
+If `InputIterator` does not meet the
+[LegacyForwardIterator](https://en.cppreference.com/cpp/named_req/ForwardIterator) requirements,
+`T` is [Swappable](https://en.cppreference.com/cpp/named_req/Swappable).
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Inserts copies of elements of  `[first, last)` before `pos`.
 Each iterator in the range `[first, last)` is dereferenced exactly once.
-Invalidates pointers and references at or after the insertion point, including the past-the-end iterator.<br/>
+If `first != last`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
 _Complexity:_ Linear in `std::distance(pos, end()) + std::distance(first, last)`.
