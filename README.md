@@ -673,7 +673,7 @@ _Preconditions_: `T` is
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*std::ranges::begin(rg)` and assignable from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
-_Effects_: Replaces elements in `*this` with  elements constructed from the values spanned by `rg`.
+_Effects_: Replaces elements in `*this` with elements constructed from the values spanned by `rg`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `rg` is dereferenced exactly once.<br/>
 _Complexity_: Linear in `size() + std::ranges::distance(rg)`.
@@ -953,20 +953,21 @@ _Returns_: An iterator that points to the first element inserted into `*this`, o
 `iterator erase(const_iterator pos);`
 
 _Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
-`pos` is a valid and dereferenceable iterator to `*this`.<br>
+`pos` is a valid and dereferenceable iterator to `*this`.<br/>
 _Effects_: Erases the element pointed to by `pos`.
 Invalidates pointers, references and iterators at or after `pos`, including the past-the-end iterator.<br/>
-_Returns_: An iterator that points to the element immediately following `pos` prior to the element being erased, 
+_Returns_: An iterator that points to the element immediately following `pos` prior to the erasure, 
 or `end()` if such element does not exist.<br/>
 _Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.<br/>
 _Complexity_: Linear in `std::distance(pos, end())`.
 
 `iterator erase(const_iterator first, const_iterator last);`
 
-_Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).<br>
+_Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
+`[first, last)` is a valid range in `*this`.<br/>
 _Effects_: Erases the elements in the range `[first, last)`.
 If `first != last`, invalidates pointers, references and iterators at or after `first`, including the past-the-end iterator.<br/>
-_Returns_: An iterator that points to the element immediately following `last` prior to the elements being erased, 
+_Returns_: An iterator that points to the element pointed to by `last` prior to the erasure, 
 or `end()` if such element does not exist.<br/>
 _Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.<br/>
 _Complexity_: Linear in `std::distance(first, end())`.
