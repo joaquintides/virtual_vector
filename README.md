@@ -873,6 +873,23 @@ _Complexity:_ Constant.
 _Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`,
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
-_Effects_: Move-inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.<br/>
+_Effects_: Inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.<br/>
+(Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
 _Returns_: An iterator that points to the new element.<br/>
 _Complexity_: Linear in `std::distance(pos, end())`.
+
+`iterator insert(const_iterator pos, const T& x);`
+
+_Effects_: Equivalent to:
+```cpp
+emplace(pos, x);
+```
+_Returns_: An iterator that points to the new element.
+
+`iterator insert(const_iterator pos, T&& x);`
+
+_Effects_: Equivalent to:
+```cpp
+emplace(pos, std::move(x));
+```
+_Returns_: An iterator that points to the new element.
