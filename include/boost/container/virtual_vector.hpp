@@ -200,7 +200,7 @@ void move_append_elements_if(
   std::true_type, VirtualVector& x, VirtualVector& y)
 {
   x.reserve(x.size() + y.size());
-  for(const auto& v: y) x.push_back(std::move(v));
+  for(auto& v: y) x.push_back(std::move(v));
 }
 
 template<typename VirtualVector>
