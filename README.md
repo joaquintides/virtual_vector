@@ -1065,3 +1065,35 @@ return !(x == y);
 _Preconditions_: `T` is [LessThanComparable](https://en.cppreference.com/cpp/named_req/LessThanComparable).<br/>
 _Returns_: `std::lexicographical_compare(x.begin(), x.end(), y.begin(), y.end())`.<br/>
 _Complexity_: Linear in `std::min(x.size(), y.size())`.
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  bool operator>(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
+
+_Effects_: Equivalent to:
+```cpp
+return y > x;
+```
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  bool operator<=(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
+
+_Effects_: Equivalent to:
+```cpp
+return !(y < x);
+```
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  bool operator>=(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
+
+_Effects_: Equivalent to:
+```cpp
+return !(x < y);
+```
+
+
