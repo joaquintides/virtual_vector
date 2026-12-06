@@ -1009,3 +1009,25 @@ _Effects_: Equivalent to:
 ```cpp
 x.swap(y);
 ```
+
+#### Erasure
+
+`template<typename T, typename VirtualAllocator, typename U = T>`<br/>
+`  typename virtual_vector<T, VirtualAllocator>::size_type`<br/>
+`    erase(virtual_vector<T, VirtualAllocator>& x, const U& value);`
+
+_Effects_: Equivalent to:
+```cpp
+ x.erase(std::remove(x.begin(), x.end(), value), x.end());
+```
+_Returns_: The nuber of elements erased.
+
+`template<typename T, typename VirtualAllocator, typename Pred>`<br/>
+`  typename virtual_vector<T, VirtualAllocator>::size_type`<br/>
+`    erase_if(virtual_vector<T, VirtualAllocator>& x, Pred pred);`
+
+_Effects_: Equivalent to:
+```cpp
+ x.erase(std::remove_if(x.begin(), x.end(), pred), x.end());
+```
+_Returns_: The nuber of elements erased.
