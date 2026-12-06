@@ -899,9 +899,8 @@ _Returns_: An iterator that points to the new element.
 
 `iterator insert(const_iterator pos, size_type n, const T& x);`
 
-_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable) into `virtual_vector`,
-[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
-and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable) into `virtual_vector`
+and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable). <br/>
 _Effects_: Inserts `n` copies of `x` before `pos`. 
 Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
 (Note: `x` can be a reference to an element of `*this`.)<br/>
