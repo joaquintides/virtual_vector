@@ -1073,7 +1073,7 @@ _Complexity_: Linear in `std::min(x.size(), y.size())`.
 
 _Effects_: Equivalent to:
 ```cpp
-return y > x;
+return y < x;
 ```
 
 `template<typename T, typename VirtualAllocator>`<br/>
@@ -1096,4 +1096,27 @@ _Effects_: Equivalent to:
 return !(x < y);
 ```
 
+`template<typename T, typename VirtualAllocator>`<br/>
+`  auto operator<=>(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
 
+_Preconditions_: Either `T` models
+[`std::three_way_comparable`](https://en.cppreference.com/cpp/utility/compare/three_way_comparable),
+or `operator<` is defined for values of type `const T` and establishes a total ordering.<br/>
+_Returns_:
+```cpp
+std::lexicographical_compare_three_way(
+  x.begin(), x.end(), y.begin(), y.end(),
+  [](const T& a, const T& b) {
+    if constexpr(std::three_way_comparable<T>) {
+      return a <=> b;
+    }
+    else {
+      if(a < b) return std::weak_ordering::less;
+      if(b < a) return std::weak_ordering::greater;
+      return std::weak_ordering::equivalent;
+    }
+  })
+```
+_Complexity_: Linear in `std::min(x.size(), y.size())`.
