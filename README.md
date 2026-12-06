@@ -828,7 +828,7 @@ _Complexity_: Constant.
 `template<typename... Args>`<br/>
 `  reference emplace_back(Args&&... args);`
 
-_Preconditions:_ T is [`EmplaceConstructible`](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
+_Preconditions:_ `T` is [`EmplaceConstructible`](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
 _Effects:_ Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
 If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
@@ -859,3 +859,11 @@ The traversal of `rg` and the values obtained from it are unaffected by modifica
 _Effects_: Appends elements constructed from the values spanned by `rg`.
 Each iterator in the range `rg` is dereferenced exactly once.<br/>
 _Complexity:_ Linear in `std::ranges::distance(rg)`.
+
+`void pop_back();`
+
+_Preconditions_: `empty()` is `false`.<br/>
+_Effects_: Equivalent to:
+```cpp
+erase(end() - 1);
+```
