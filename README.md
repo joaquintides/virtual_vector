@@ -623,7 +623,7 @@ _Complexity_: Linear in `size() + x.size()`.
 _Preconditions_: When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  allocator_traits<VirtualAllocator>::is_always_equal::value)`
 is `false`, `T` is [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
-and [MoveAssignable`](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
+and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects_: Does nothing if `this == &x`. Otherwise: 
 * `*this` is assigned the same maximum capacity as `x`.
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
@@ -904,7 +904,7 @@ and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable)
 _Effects_: Inserts `n` copies of `x` before `pos`. 
 If `n != 0`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/> 
 (Note: `x` can be a reference to an element of `*this`.)<br/>
-_Returns_: An iterator that points to the first element newly inserted into `*this`, or `pos` if `n == 0`.<br/>
+_Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `n == 0`.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + n`.
 
 `template<typename InputIterator>`<br/>
@@ -922,7 +922,7 @@ The traversal of `[first, last)` and the values obtained from it are unaffected 
 _Effects_: Inserts copies of elements of `[first, last)` before `pos`.
 Each iterator in the range `[first, last)` is dereferenced exactly once.
 If `first != last`, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
-_Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
+_Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `first == last`.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + std::distance(first, last)`.
 
 `template</* container-compatible-range<T> */ R>`<br/>
@@ -939,5 +939,23 @@ The traversal of `rg` and the values obtained from it are unaffected by modifica
 _Effects_: Inserts elements constructed from the values spanned by `rg` before `pos`.
 Each iterator in the range `rg` is dereferenced exactly once.
 If `rg` is not empty, invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
-_Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `rg` is empty.<br/>
+_Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `rg` is empty.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + std::ranges::distance(rg)`.
+
+`iterator insert(const_iterator pos, std::initializer_list<T> il);`
+
+_Effects_: Equivalent to:
+```cpp
+insert(pos, il.begin(), il.end());
+```
+_Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `il` is empty.
+
+`iterator erase(const_iterator pos);`
+
+_Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
+`pos` is a valid and dereferenceable iterator to `*this`.<br>
+_Effects_: Erases the element pointed to by `pos`.
+Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
+_Returns_: An iterator that points to the element immediately following `pos` prior to the element being erased, 
+or `end()` is such element does not exist.<br/>
+_Complexity_: Linear in `std::distance(pos, end())`.
