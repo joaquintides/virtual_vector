@@ -834,3 +834,28 @@ If an exception is thrown, there are no effects other than a possible increase i
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
 _Returns:_ `back()`.<br/>
 _Complexity:_ Constant. Exactly one object of type `T` is constructed.
+
+`void push_back(const T& x);`<br/>
+
+_Effects_: Equivalent to:
+```cpp
+emplace_back(x);
+```
+
+`void push_back(T&& x);`<br/>
+
+_Effects_: Equivalent to:
+```cpp
+emplace_back(std::move(x));
+```
+
+`template</* container-compatible-range<T> */ R>`<br/>
+`  void append_range(R&& rg);`
+
+_Preconditions:_ `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*std::ranges::begin(rg)`. 
+The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
+_Effects_: Appends elements constructed from the values spanned by `rg`.
+Each iterator in the range `rg` is dereferenced exactly once.<br/>
+_Complexity:_ Linear in `std::ranges::distance(rg)`.
