@@ -199,9 +199,8 @@ template<typename VirtualVector>
 void move_append_elements_if(
   std::true_type, VirtualVector& x, VirtualVector& y)
 {
-  x.insert(
-    x.end(),
-    std::make_move_iterator(y.begin()), std::make_move_iterator(y.end()));
+  x.reserve(x.size() + y.size());
+  for(const auto& v: y) x.push_back(std::move(v));
 }
 
 template<typename VirtualVector>
