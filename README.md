@@ -830,7 +830,8 @@ _Complexity_: Constant.
 
 _Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`. <br/>
 _Effects:_ Appends an object of type `T` constructed with `std::forward<Args>(args)...`.
-If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
+If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
+Invalidates the past-the-end iterator.<br/>
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
 _Returns:_ `back()`.<br/>
 _Complexity:_ Constant. Exactly one object of type `T` is constructed.
@@ -857,13 +858,14 @@ _Preconditions:_ `T` is
 from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Appends elements constructed from the values spanned by `rg`.
-Each iterator in the range `rg` is dereferenced exactly once.<br/>
+Each iterator in the range `rg` is dereferenced exactly once.
+Invalidates the past-the-end iterator.<br/>
 _Complexity:_ Linear in `std::ranges::distance(rg)`.
 
 `void pop_back();`
 
 _Preconditions_: `empty()` is `false`.<br/>
-_Effects_: Erases the last element.<br/>
+_Effects_: Erases the last element. Invalidates iterators to the last element and the past-the-end iterator.<br/>
 _Throws_: Nothing.<br/>
 _Complexity:_ Constant.
 
@@ -873,7 +875,8 @@ _Complexity:_ Constant.
 _Preconditions:_ `T` is [EmplaceConstructible](https://en.cppreference.com/w/cpp/named_req/EmplaceConstructible) into `virtual_vector` from `args`,
 [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
-_Effects_: Inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.<br/>
+_Effects_: Inserts an object of type `T` constructed with `std::forward<Args>(args)...` before `pos`.
+Invalidates pointers and references at or after the insertion point, including the past-the-end iterator.<br/> 
 (Note: `args` can directly or indirectly refer to a value in `*this`.)<br/>
 _Returns_: An iterator that points to the new element.<br/>
 _Complexity_: Linear in `std::distance(pos, end())`.
@@ -893,3 +896,19 @@ _Effects_: Equivalent to:
 emplace(pos, std::move(x));
 ```
 _Returns_: An iterator that points to the new element.
+
+`template<typename InputIterator>`<br/>
+`  iterator insert(`<br/>
+`    const_iterator pos, InputIterator first, InputIterator last);`
+
+_Preconditions:_ `T` is 
+[EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
+from `*first`, assignable from `*first`,
+[MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
+and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
+The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
+_Effects_: Inserts copies of elements of  `[first, last)` before `pos`.
+Each iterator in the range `[first, last)` is dereferenced exactly once.
+Invalidates pointers and references at or after the insertion point, including the past-the-end iterator.<br/>
+_Returns_: An iterator that points to the copy of the first element inserted into `*this`, or `pos` if `first == last`.<br/>
+_Complexity:_ Linear in `std::distance(pos, end()) + std::distance(first, last)`.
