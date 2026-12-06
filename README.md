@@ -32,6 +32,8 @@ spikes associated with reallocation.
     * [Data access](#data-access)
     * [Modifiers](#modifiers)
     * [Swap](#swap)
+    * [Erasure](#erasure)
+    * [Comparison](#comparison)
 
 ## Introduction
 
@@ -1020,7 +1022,7 @@ _Effects_: Equivalent to:
 ```cpp
  x.erase(std::remove(x.begin(), x.end(), value), x.end());
 ```
-_Returns_: The nuber of elements erased.
+_Returns_: The number of elements erased.
 
 `template<typename T, typename VirtualAllocator, typename Pred>`<br/>
 `  typename virtual_vector<T, VirtualAllocator>::size_type`<br/>
@@ -1030,4 +1032,14 @@ _Effects_: Equivalent to:
 ```cpp
  x.erase(std::remove_if(x.begin(), x.end(), pred), x.end());
 ```
-_Returns_: The nuber of elements erased.
+_Returns_: The number of elements erased.
+
+#### Comparison
+
+`template<typename T, typename VirtualAllocator>`<br/>
+`  bool operator==(`<br/>
+`    const virtual_vector<T, VirtualAllocator>& x,`<br/>
+`    const virtual_vector<T, VirtualAllocator>& y);`
+
+_Returns_: `std::equal(x.begin(), x.end(), y.begin(), y.end())`.<br/>
+_Complexity_: Constant if `x.size() != y.size()`, linear in `std::min(x.size(), y.size())` otherwise.
