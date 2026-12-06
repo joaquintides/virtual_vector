@@ -1041,5 +1041,6 @@ _Returns_: The number of elements erased.
 `    const virtual_vector<T, VirtualAllocator>& x,`<br/>
 `    const virtual_vector<T, VirtualAllocator>& y);`
 
+_Preconditions_: `T` is [EqualityComparable](https://en.cppreference.com/cpp/named_req/EqualityComparable).<br/>
 _Returns_: `std::equal(x.begin(), x.end(), y.begin(), y.end())`.<br/>
-_Complexity_: Constant if `x.size() != y.size()`, linear in `std::min(x.size(), y.size())` otherwise.
+_Complexity_: Constant if `x.size() != y.size()`, linear in `x.size()` otherwise.
