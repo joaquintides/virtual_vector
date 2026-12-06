@@ -453,7 +453,7 @@ public:
   void      resize(size_type n);
   void      resize(size_type n, const T& x);
   void      reserve(size_type n);
-  void      shrink_to_fit();
+  void      shrink_to_fit() noexcept;
 
   // element access
   reference       operator[](size_type n);
@@ -778,7 +778,7 @@ _Effects_: Let `m` be `std::max(n, size())`:
 _Throws_: `std::length_error` if `n > max_size()`. Nothing if `capacity()` is preserved or reduced.<br/>
 _Complexity_: Constant.<br/>
 
-`void shrink_to_fit();`
+`void shrink_to_fit() noexcept;`
 
 _Effects_: Equivalent to:
 ```cpp
