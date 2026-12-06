@@ -661,7 +661,7 @@ _Preconditions_: `T` is
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*first` and assignable from `*first`. 
 The traversal of `[first, last)` and the values obtained from it are unaffected by modifications to `*this`.<br/>
-_Effects_: Replaces elements in `*this` with a copy of `[first, last)`.
+_Effects_: Replaces elements in `*this` with elements constructed from the values spanned by `[first, last)`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
 _Complexity_: Linear in `size() + std::distance(first, last)`.
@@ -673,7 +673,7 @@ _Preconditions_: `T` is
 [EmplaceConstructible](https://en.cppreference.com/cpp/named_req/EmplaceConstructible) into `virtual_vector`
 from `*std::ranges::begin(rg)` and assignable from `*std::ranges::begin(rg)`. 
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
-_Effects_: Replaces elements in `*this` with a copy of `rg`.
+_Effects_: Replaces elements in `*this` with  elements constructed from the values spanned by `rg`.
 Pointers and references to the elements of `*this` and iterators into `*this` are invalidated.
 Each iterator in the range `rg` is dereferenced exactly once.<br/>
 _Complexity_: Linear in `size() + std::ranges::distance(rg)`.
@@ -859,13 +859,13 @@ from `*std::ranges::begin(rg)`.
 The traversal of `rg` and the values obtained from it are unaffected by modifications to `*this`.<br/>
 _Effects_: Appends elements constructed from the values spanned by `rg`.
 Each iterator in the range `rg` is dereferenced exactly once.
-Invalidates the past-the-end iterator.<br/>
+If `rg` is not empty, invalidates the past-the-end iterator.<br/>
 _Complexity_: Linear in `std::ranges::distance(rg)`.
 
 `void pop_back();`
 
 _Preconditions_: `empty()` is `false`.<br/>
-_Effects_: Erases the last element. Invalidates iterators to the last element and the past-the-end iterator.<br/>
+_Effects_: Erases the last element. Invalidates pointers, references and iterators to the last element and the past-the-end iterator.<br/>
 _Throws_: Nothing.<br/>
 _Complexity_: Constant.
 
@@ -955,8 +955,18 @@ _Returns_: An iterator that points to the first element inserted into `*this`, o
 _Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).
 `pos` is a valid and dereferenceable iterator to `*this`.<br>
 _Effects_: Erases the element pointed to by `pos`.
-Invalidates pointers, references and iterators at or after the insertion point, including the past-the-end iterator.<br/>
+Invalidates pointers, references and iterators at or after `pos`, including the past-the-end iterator.<br/>
 _Returns_: An iterator that points to the element immediately following `pos` prior to the element being erased, 
 or `end()` if such element does not exist.<br/>
-_Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.
+_Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.<br/>
 _Complexity_: Linear in `std::distance(pos, end())`.
+
+`iterator erase(const_iterator first, const_iterator last);`
+
+_Preconditions_: `T` is [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable).<br>
+_Effects_: Erases the elements in the range `[first, last)`.
+If `first != last`, invalidates pointers, references and iterators at or after `first`, including the past-the-end iterator.<br/>
+_Returns_: An iterator that points to the element immediately following `last` prior to the elements being erased, 
+or `end()` if such element does not exist.<br/>
+_Throws_: Nothing unless an exception is thrown by the assignment operator of `T`.<br/>
+_Complexity_: Linear in `std::distance(first, end())`.
