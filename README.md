@@ -28,6 +28,8 @@ spikes associated with reallocation.
     * [Constructors, copy and assignment](#constructors-copy-and-assignment)
     * [Iterators](#iterators)
     * [Capacity](#capacity)
+    * [Element access](#element-access)
+    * [Data access](#data-access)
 
 ## Introduction
 
@@ -781,3 +783,41 @@ _Effects_: Equivalent to:
 ```cpp
 reserve(size());
 ```
+
+#### Element access
+
+`reference       operator[](size_type n);`<br/>
+`const_reference operator[](size_type n) const;`
+
+_Preconditions_: `n < size()`.<br/>
+_Returns_: `*(begin() + n)`.<br/>
+_Complexity_: Constant.
+
+`reference       at(size_type n);`<br/>
+`const_reference at(size_type n) const;`
+
+_Returns_: `*(begin() + n)` if `n < size()`.<br/>
+_Throws_: `std::out_of_range` if `n >= size()`.<br/>
+_Complexity_: Constant.<br/>
+
+`reference       front();`<br/>
+`const_reference front() const;`
+
+_Preconditions_: `empty()` is `false`.<br/>
+_Returns_: `*begin()`.<br/>
+_Complexity_: Constant.
+
+`reference       back();`<br/>
+`const_reference back() const;`
+
+_Preconditions_: `empty()` is `false`.<br/>
+_Returns_: `*(begin() - 1)`.<br/>
+_Complexity_: Constant.
+
+#### Data access
+
+`T*       data() noexcept;`<br/>
+`const T* data() const noexcept;`
+
+_Returns_: A pointer `p` such that the range `[p, p + size())` has the same span as `[begin(), end())`. <br/>
+_Complexity_: Constant.
