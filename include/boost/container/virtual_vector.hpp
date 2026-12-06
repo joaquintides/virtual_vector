@@ -199,7 +199,6 @@ template<typename VirtualVector>
 void move_append_elements_if(
   std::true_type, VirtualVector& x, VirtualVector& y)
 {
-  x.reserve(x.size() + y.size());
   for(auto& v: y) x.push_back(std::move(v));
 }
 
@@ -327,6 +326,7 @@ public:
 
       h_ = al().reserve(x.max_capacity_);
       max_capacity_ = x.max_capacity_;
+      reserve(x.size());
       virtual_vector_detail::move_append_elements_if(
         not_always_equal{}, *this, x);
       x.clear();

@@ -35,6 +35,15 @@ struct non_moveable
   non_moveable& operator=(non_moveable&&) = delete;
 };
 
+struct move_constructible_only
+{
+  explicit move_constructible_only(int) {}
+  move_constructible_only(const move_constructible_only&) = delete;
+  move_constructible_only(move_constructible_only&&) = default;
+  move_constructible_only& operator=(const move_constructible_only&) = delete;
+  move_constructible_only& operator=(move_constructible_only&&) = delete;
+};
+
 struct non_move_assignable
 {
   explicit non_move_assignable(int) {}
@@ -62,12 +71,30 @@ struct non_copy_assignable
   non_copy_assignable& operator=(non_copy_assignable&&) = default;
 };
 
+template<typename T>
+struct not_always_equal_allocator: virtual_allocator<T>
+{
+  using is_always_equal = std::false_type;
+  using super = virtual_allocator<T>;
+  using super::super;
+};
+
 int main()
 {
   {
     virtual_vector<non_moveable> x{8};
     x.emplace_back(1);
     virtual_vector<non_moveable> y{std::move(x), virtual_allocator<int>{}};
+    (void)y;
+  }
+  {
+    using allocator_type =
+      not_always_equal_allocator<move_constructible_only>;
+    using vector = virtual_vector<move_constructible_only, allocator_type>;
+
+    vector x{8};
+    x.emplace_back(1);
+    vector y{std::move(x), allocator_type{}};
     (void)y;
   }
   {
