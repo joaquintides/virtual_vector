@@ -984,4 +984,7 @@ or `get_allocator() == x.get_allocator()`.<br/>
 _Effects_: Exchanges the contents, maximum capacity and capacity() of `*this` with those of `x`.
 If `std::allocator_traits<VirtualAllocator>::propagate_on_container_swap::value` is `true`, swaps the allocators of `*this` and `x`.<br/>
 _Throws_: Nothing.<br/>
-_Complexity_: Constant.
+_Complexity_: Constant.<br/>
+_Remarks_: Pointers and references to elements of either container continue to refer to the same elements,
+but as members of the other container. Iterators into either container, including past-the-end iterators,
+remain valid and now behave as iterators into the other container.
