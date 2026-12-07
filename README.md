@@ -97,7 +97,7 @@ constructing up to _size_ objects of type `T`.
 
 In what follows, 
 
- - `T` denotes any _cv_-unqualified object type,
+ - `T` denotes any cv-unqualified object type,
  - `X` denotes a virtual allocator class for type `T`,
  - `XX` denotes the type `std::allocator_traits<X>`,
  - `a` denotes an lvalue of type `X`,
