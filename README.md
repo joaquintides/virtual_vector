@@ -800,7 +800,8 @@ _Complexity_: Constant.
 
 _Returns_: The maximum capacity assigned to `*this`.<br/>
 _Complexity_: Constant.<br/>
-_Remarks_: All `virtual_vector` operations trying to grow `*this` to a size greater than `max_size()` are guaranteed to throw.
+_Remarks_: Any `virtual_vector` operation that would cause `size()` to exceed `max_size()`
+without changing the latter is guaranteed to throw.
 
 `size_type capacity() const noexcept;`
 
