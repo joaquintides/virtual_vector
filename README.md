@@ -79,7 +79,7 @@ boost::container::virtual_vector<non_moveable> v{10'000'000'000};
 ```
 
 Here, we're _not_ allocating memory space for 10 billion elements, which
-would be hugely wasteful if not outright impossible in most machines, but merely
+would be hugely wasteful if not outright impossible on most machines, but merely
 establishing an upper bound on the capacity of the `virtual_vector`. 
 Under the hood, a contiguous region of _virtual address space_ large enough to hold 
 10 billion elements (40 GB in this example) is reserved, but memory is committed 
@@ -301,7 +301,7 @@ template<typename T, typename VirtualAllocator>
     const virtual_vector<T, VirtualAllocator>& x,
     const virtual_vector<T, VirtualAllocator>& y);
 
-// provided only if the standard library does not provide <compare>
+// available only if the standard library does not provide <compare>
 
 template<typename T, typename VirtualAllocator>
   bool operator!=(
@@ -328,7 +328,7 @@ template<typename T, typename VirtualAllocator>
     const virtual_vector<T, VirtualAllocator>& x,
     const virtual_vector<T, VirtualAllocator>& y);
 
-// provided only if the standard library provides <compare>
+// available only if the standard library provides <compare>
 
 template<typename T, typename VirtualAllocator>
   auto operator<=>(
@@ -341,7 +341,7 @@ template<typename T, typename VirtualAllocator>
 
 Implementation notes:
 
-* `operator!=`, `operator<`, `operator>`, `operator<=` and `operator>=` are only provided if the standard library does not provide `<compare>`.
+* `operator!=`, `operator<`, `operator>`, `operator<=` and `operator>=` are only available if the standard library does not provide `<compare>`.
 * `operator<=>` is only provided if the standard library provides `<compare>`.
 
 ### Class template `boost::container::virtual_vector`
@@ -635,12 +635,12 @@ Otherwise constant.
 `  const VirtualAllocator& al = VirtualAllocator());`<br/>
 
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`.<br/>
-_Effects_: Constructs a `virtual_vector` equal to `il`,  using the specified maximum capacity and virtual allocator.<br/>
+_Effects_: Constructs a `virtual_vector` equal to `il`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `il.size()`.
 
 `virtual_vector& operator=(const virtual_vector& x);`
 
-_Preconditions_: `T`  is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
+_Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/w/cpp/named_req/CopyInsertable.html) into `virtual_vector`
 and [CopyAssignable](https://en.cppreference.com/w/cpp/named_req/CopyAssignable).<br/>
 _Effects_: Does nothing if `this == &x`. Otherwise:
 * `*this` is assigned the same maximum capacity as `x`.
@@ -649,7 +649,7 @@ the allocator of `*this` is copy-assigned the allocator of `x`.
 * All elements in `*this` are either copy-assigned to, or destroyed.
 * All elements in `x` are copied into `*this`, maintaining their relative order.
 
-_Returns_: `*this`;<br/>
+_Returns_: `*this`.<br/>
 _Complexity_: Linear in `size() + x.size()`.
 
 `virtual_vector& operator=(virtual_vector&& x)`<br/>
@@ -676,7 +676,7 @@ Iterators into `x` will continue to be valid, but they now behave as iterators i
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
 _Postconditions_: If `this != &x`, `x.empty()` is `true`.<br/>
-_Returns_: `*this`;<br/>
+_Returns_: `*this`.<br/>
 _Throws_: Nothing if `this == &x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`.<br/>
 _Complexity_: Linear in `size()`.
@@ -690,7 +690,7 @@ _Effects_: Equivalent to:
 ```cpp
 assign(il.begin(), il.end());
 ```
-_Returns_: `*this`;
+_Returns_: `*this`.
 
 `template<typename InputIterator>`<br/>
 `  void assign(InputIterator first, InputIterator last);`
@@ -903,7 +903,7 @@ _Complexity_: Linear in `std::ranges::distance(rg)`.
 `void pop_back();`
 
 _Preconditions_: `empty()` is `false`.<br/>
-_Effects_: Erases the last element. Invalidates pointers, references and iterators to the last element and the past-the-end iterator.<br/>
+_Effects_: Erases the last element. Invalidates pointers, references and iterators to the last element, as well as the past-the-end iterator.<br/>
 _Throws_: Nothing.<br/>
 _Complexity_: Constant.
 
