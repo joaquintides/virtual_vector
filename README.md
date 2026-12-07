@@ -101,7 +101,7 @@ In what follows,
  - `X` denotes a virtual allocator class for type `T`,
  - `XX` denotes the type `std::allocator_traits<X>`,
  - `a` denotes an lvalue of type `X`,
- - `a1` denotes a value of (possibly `const`) type `X`,
+ - `a1` and `a2` denote values of (possibly `const`) type `X`,
  - `n` and `m` denote values of type `XX​::​size_type`,
  - `h` denotes a value of type `X::reservation_handle`.
 
@@ -158,6 +158,14 @@ _Effects_: Deallocates all the memory and additional internal resources associat
 If `n > 0`, handles to the memory reservation become invalid.<br/>
 _Throws_: Nothing.<br/>
 
+`a1 == a2`
+
+_Result_: `bool`<br/>
+_Returns_: `true` only if storage allocated from each can be deallocated via the other and
+memory reservations created by each can be handled via the other.<br/>
+_Throws_: Nothing.<br/>
+_Remarks_: `operator==` shall be reflexive, symmetric, and transitive.
+
 ### `<boost/container/virtual_allocator.hpp>`
 
 Defines [`boost::container::virtual_allocator`](#class-template-boostcontainervirtual_allocator).
@@ -177,7 +185,7 @@ template<typename T>
 
 `boost::container::virtual_allocator` — A virtual allocator relying on the
 operating system's virtual memory capabilities. `boost::container::virtual_allocator<T>` is a 
-model of  [VirtualAllocator](#virtual-allocator-requirements).
+model of [VirtualAllocator](#virtual-allocator-requirements).
 
 #### Synopsis
 
