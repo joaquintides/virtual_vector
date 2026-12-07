@@ -1162,5 +1162,5 @@ return !(x < y);
 _Preconditions_: Either `T` models
 [`std::three_way_comparable`](https://en.cppreference.com/cpp/utility/compare/three_way_comparable),
 or `operator<` is defined for values of type `const T` and establishes a total ordering.<br/>
-_Returns_: <code class="language-cpp">std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), <a href="https://en.cppreference.com/cpp/standard_library/synth-three-way"><i>synth-three-way</i></a>})</code>.<br/>
+_Returns_: <code class="language-cpp">std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), <a href="https://en.cppreference.com/cpp/standard_library/synth-three-way"><i>synth-three-way</i></a>)</code>.<br/>
 _Complexity_: Linear in `std::min(x.size(), y.size())`.
