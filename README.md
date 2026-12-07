@@ -658,8 +658,8 @@ _Complexity_: Linear in `size() + x.size()`.
 `      propagate_on_container_move_assignment::value ||`<br/>
 `    std::allocator_traits<VirtualAllocator>::is_always_equal::value);`
       
-_Preconditions_: When `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
- allocator_traits<VirtualAllocator>::is_always_equal::value)`
+_Preconditions_: When `(std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+ std::allocator_traits<VirtualAllocator>::is_always_equal::value)`
 is `false`, `T` is [MoveInsertable](https://en.cppreference.com/w/cpp/named_req/MoveInsertable) into `virtual_vector`
 and [MoveAssignable](https://en.cppreference.com/w/cpp/named_req/MoveAssignable). <br/>
 _Effects_: Does nothing if `this == &x`. Otherwise: 
@@ -667,20 +667,20 @@ _Effects_: Does nothing if `this == &x`. Otherwise:
 * If `std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value` is `true`,
 the allocator of `*this` is move-assigned the allocator of `x`.
 * All elements in `*this` are either move-assigned to, or destroyed.
-* If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+* If `(std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`, the internal storage of `x` is moved into `*this`.
 Pointers and references to the elements of `x` now refer to those same elements but as members of `*this`.
 Iterators into `x` will continue to be valid, but they now behave as iterators into `*this`.
-* If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+* If `(std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `false`, all elements in `x` are moved into `*this`, maintaining their relative order.
 Pointers and references to the elements of `x` and iterators into `x` are invalidated.
 
 _Postconditions_: If `this != &x`, `x.empty()` is `true`.<br/>
 _Returns_: `*this`.<br/>
-_Throws_: Nothing if `this == &x` or `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+_Throws_: Nothing if `this == &x` or `(std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())` is `true`.<br/>
 _Complexity_: Linear in `size()`.
-If `(allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
+If `(std::allocator_traits<VirtualAllocator>::propagate_on_container_move_assignment::value ||
  get_allocator() == x.get_allocator())`
 is `false`, also linear in `x.size()`.
 
@@ -794,17 +794,21 @@ _Complexity_: Constant.
 
 _Preconditions_: `T` is [DefaultInsertable](https://en.cppreference.com/cpp/named_req/DefaultInsertable) into `virtual_vector`.<br/>
 _Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
-Otherwise, appends `n - size()` default-inserted elements to `*this`.<br/>
-_Complexity_: Linear in the number of elements inserted or erased.<br/>
-_Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
+Otherwise, appends `n - size()` default-inserted elements to `*this`.
+If elements are erased, invalidates pointers, references and iterators to the erased elements and the past-the-end iterator. 
+If elements are appended, invalidates the past-the-end iterator.
+If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
+_Complexity_: Linear in the number of elements inserted or erased.
 
 `void resize(size_type n, const T& x);`
 
 _Preconditions_: `T` is [CopyInsertable](https://en.cppreference.com/cpp/named_req/CopyInsertable) into `virtual_vector`.<br/>
 _Effects_: If `n < size()`, erases the last `size() - n` elements from `*this`.
-Otherwise, appends `n - size()` copies of `x` to `*this`.<br/>
-_Complexity_: Linear in the number of elements inserted or erased.<br/>
-_Remarks_: If an exception is thrown, there are no effects other than a possible increase in `capacity()`.
+Otherwise, appends `n - size()` copies of `x` to `*this`.
+If elements are erased, invalidates pointers, references and iterators to the erased elements and the past-the-end iterator. 
+If elements are appended, invalidates the past-the-end iterator.
+If an exception is thrown, there are no effects other than a possible increase in `capacity()`.<br/>
+_Complexity_: Linear in the number of elements inserted or erased.
 
 `void reserve(size_type n);`
 
@@ -813,6 +817,7 @@ _Effects_: Let `m` be `std::max(n, size())`:
 * If `0 < m && m <= capacity()`, tries to reduce `capacity()` to a value not less than `m`.
 * If `m > capacity()`, increases `capacity()` to a value not less than `m`.<br/>
 
+If an exception is thrown, there are no effects.<br/>
 _Throws_: `std::length_error` if `n > max_size()`. Nothing if `capacity()` is preserved or reduced.<br/>
 _Complexity_: Constant.<br/>
 
