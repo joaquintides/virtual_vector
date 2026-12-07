@@ -418,7 +418,7 @@ public:
     virtual_vector(
       size_type mc, InputIterator first, InputIterator last,
       const VirtualAllocator& al = VirtualAllocator());
-  template</* container-compatible-range<T> */ R>
+  template<container-compatible-range<T> R>
     virtual_vector(
       size_type mc, from_range_t, R&& rg,
       const VirtualAllocator& al = VirtualAllocator());
@@ -442,7 +442,7 @@ public:
   virtual_vector& operator=(std::initializer_list<T> il);
   template<typename InputIterator>
     void assign(InputIterator first, InputIterator last);
-  template</* container-compatible-range<T> */ R>
+  template<container-compatible-range<T> R>
     void assign_range(R&& rg);
   void assign(size_type n, const T& x);
   void assign(std::initializer_list<T> il);
@@ -491,7 +491,7 @@ public:
     reference emplace_back(Args&&... args);
   void push_back(const T& x);
   void push_back(T&& x);
-  template</* container-compatible-range<T> */ R>
+  template<container-compatible-range<T> R>
     void append_range(R&& rg);
   void pop_back();
 
@@ -503,7 +503,7 @@ public:
   template<typename InputIterator>
     iterator insert(
       const_iterator pos, InputIterator first, InputIterator last);
-  template</* container-compatible-range<T> */ R>
+  template<container-compatible-range<T> R>
     iterator insert_range(const_iterator pos, R&& rg);
   iterator insert(const_iterator pos, std::initializer_list<T> il);
   iterator erase(const_iterator pos);
@@ -543,6 +543,9 @@ template<
 } // namespace container
 } // namespace boost
 ```
+
+<a href="https://en.cppreference.com/cpp/ranges/to#:~:text=container-compatible-range"><code class="language-cpp"><i>container-compatible-range</i></code></a>
+is exposition only.
 
 Implementation notes:
 
@@ -603,7 +606,7 @@ from `*first`.<br/>
 _Effects_: Constructs a `virtual_vector` equal to the range `[first, last)`, using the specified maximum capacity and virtual allocator.<br/>
 _Complexity_: Linear in `std::distance(first, last)`.
 
-`template</* container-compatible-range<T> */ R>`<br/>
+`template<container-compatible-range<T> R>`<br/>
 `  virtual_vector(`<br/>
 `    size_type mc, from_range_t, R&& rg,`<br/>
 `    const VirtualAllocator& al = VirtualAllocator());`
@@ -713,7 +716,7 @@ Pointers and references to the elements of `*this` and iterators into `*this` ar
 Each iterator in the range `[first, last)` is dereferenced exactly once.<br/>
 _Complexity_: Linear in `size() + std::distance(first, last)`.
 
-`template</* container-compatible-range<T> */ R>`<br/>
+`template<container-compatible-range<T> R>`<br/>
 `  void assign_range(R&& rg);`
 
 _Preconditions_: `T` is 
@@ -826,7 +829,7 @@ _Effects_: Let `m` be `std::max(n, size())`:
 * If `0 < m && m <= capacity()`, tries to reduce `capacity()` to a value not less than `m`.
 * If `m > capacity()`, increases `capacity()` to a value not less than `m`.<br/>
 
-If an exception is thrown, there are no effects.<br/>
+ No pointers, references or iterators are invalidated. If an exception is thrown, there are no effects.<br/>
 _Throws_: `std::length_error` if `n > max_size()`. Nothing if `capacity()` is preserved or reduced.<br/>
 _Complexity_: Constant.<br/>
 
@@ -902,7 +905,7 @@ _Effects_: Equivalent to:
 emplace_back(std::move(x));
 ```
 
-`template</* container-compatible-range<T> */ R>`<br/>
+`template<container-compatible-range<T> R>`<br/>
 `  void append_range(R&& rg);`
 
 _Preconditions_: `T` is 
@@ -977,7 +980,7 @@ If `first != last`, invalidates pointers, references and iterators at or after t
 _Returns_: An iterator that points to the first element inserted into `*this`, or `pos` if `first == last`.<br/>
 _Complexity_: Linear in `std::distance(pos, end()) + std::distance(first, last)`.
 
-`template</* container-compatible-range<T> */ R>`<br/>
+`template<container-compatible-range<T> R>`<br/>
 `  iterator insert_range(const_iterator pos, R&& rg);`
 
 _Preconditions_: `T` is 
