@@ -376,7 +376,8 @@ The iterators of `virtual_vector` are models of
 At construction time, `virtual_vector` is specified the maximum capacity it can potentially
 attain and reserves a suitable virtual address range. Actual memory allocations and deallocations
 are mapped to that address range, keeping iterator and reference stability
-for end insertion and end erasure operations.
+for end insertion and end erasure operations. The maximum capacity of a constructed `virtual_vector`
+can only be subsequently changed through assignment or swapping.
 
 #### Synopsis
 
