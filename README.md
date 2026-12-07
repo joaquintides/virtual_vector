@@ -339,6 +339,11 @@ template<typename T, typename VirtualAllocator>
 } // namespace boost
 ```
 
+Implementation notes:
+
+* `operator!=`, `operator<`, `operator>`, `operator<=` and `operator>=` are only provided if the standard library does not provide `<compare>`.
+* `operator<=>` is only provided if the standard library provides `<compare>`.
+
 ### Class template `boost::container::virtual_vector`
 
 `boost::container::virtual_vector` — A `std::vector`-like container providing stable
@@ -529,6 +534,12 @@ template<
 } // namespace container
 } // namespace boost
 ```
+
+Implementation notes:
+
+* User-defined deduction guides are only available if the compiler supports CTAD.
+* Ranges-related operations are only available if the standard library provides `<ranges>` and `<concepts>`.
+
 #### Description
 
 ##### Template parameters
@@ -1128,19 +1139,5 @@ return !(x < y);
 _Preconditions_: Either `T` models
 [`std::three_way_comparable`](https://en.cppreference.com/cpp/utility/compare/three_way_comparable),
 or `operator<` is defined for values of type `const T` and establishes a total ordering.<br/>
-_Returns_:
-```cpp
-std::lexicographical_compare_three_way(
-  x.begin(), x.end(), y.begin(), y.end(),
-  [](const T& a, const T& b) {
-    if constexpr(std::three_way_comparable<T>) {
-      return a <=> b;
-    }
-    else {
-      if(a < b) return std::weak_ordering::less;
-      if(b < a) return std::weak_ordering::greater;
-      return std::weak_ordering::equivalent;
-    }
-  })
-```
+_Returns_: <code class="language-cpp">std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), <a href="https://en.cppreference.com/cpp/standard_library/synth-three-way"><i>synth-three-way</i></a>})</code>.<br/>
 _Complexity_: Linear in `std::min(x.size(), y.size())`.
