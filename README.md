@@ -95,7 +95,7 @@ to install the entire Boost project or only the exact dependencies of `boost::co
 This is a header-only library, so no additional build phase is needed. C++11 or later required.
 The library has been verified to work with GCC 4.8, Clang 3.5 and Visual Studio 2022/MSVC 14.3 
 (and later versions of those). You can check that your environment is correctly set up by
-compiling the example program shown above.
+compiling [`example/quick_start.cpp`](example/quick_start.cpp).
 
 ## Reference
 
