@@ -14,6 +14,7 @@ the underlying operating system's virtual memory facilities. For large numbers o
 spikes associated with reallocation.
 
 * [Introduction](#introduction)
+* [Getting started](#getting-started)  
 * [Reference](#reference)
   * [Virtual allocator requirements](#virtual-allocator-requirements)
   * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
@@ -85,7 +86,19 @@ Under the hood, a contiguous region of _virtual address space_ large enough to h
 10 billion elements (40 GB in this example) is reserved, but memory is committed 
 incrementally as elements are inserted.
 
+## Getting started
+
+`boost::container::virtual_vector` depends on Boost. Consult the website [section](https://www.boost.org/doc/user-guide/getting-started.html) on how
+to install the entire Boost project or only the exact dependencies of `boost::container::virtual_vector`
+(`assert`, `config`, `container`, `core`, `intrusive`, `move`, `throw_exception`, `type_traits`).
+
+This is a header-only library, so no additional build phase is needed. C++11 or later required.
+The library has been verified to work with GCC 4.8, Clang 3.5 and Visual Studio 2022/MSVC 14.3 
+(and later versions of those). You can check that your environment is correctly set up by
+compiling the example program shown above.
+
 ## Reference
+
 ### Virtual allocator requirements
 
 _Virtual allocators_ are class-type objects modelling
