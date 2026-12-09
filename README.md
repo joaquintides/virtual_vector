@@ -122,7 +122,7 @@ to remaining elements, either.
 
 ### Construction
 
-All the constructors of `virtual_allocator` (except copy/move) require a first
+All the constructors of `virtual_vector` (except copy/move) require a first
 argument that specifies the container's maximum capacity:
 
 ```cpp
@@ -131,7 +131,7 @@ argument that specifies the container's maximum capacity:
   // max capacity = 1M, capacity = 0, empty
   virtual_vector v0(1'000'000);        
 
-  // max capacity = 1M, 1'000 default-constructed ints
+  // max capacity = 1M, 1,000 zero-initialized ints
   virtual_vector v1(1'000'000, 1'000); 
 
   // max capacity = 1M, populated with content from data
@@ -147,7 +147,7 @@ argument that specifies the container's maximum capacity:
 `v4` deserves some commentary: a `virtual_vector` constructed with a maximum capacity
 of zero has very little use, as it can't hold any element; on the other hand,
 this particular construction call is guaranteed not to throw, which can be convenient
-when we need a `virtual_constructor` built as part of some data structure
+when we need a `virtual_vector` built as part of some data structure
 before we know which maximum capacity to assign it:
 
 ```cpp
@@ -157,7 +157,6 @@ before we know which maximum capacity to assign it:
 
   v4 = virtual_vector(10'000'000); // now its maximum capacity is 10M
 ```
-
 
 ### Capacity operations
 
