@@ -15,7 +15,9 @@ spikes associated with reallocation.
 
 * [Introduction](#introduction)
 * [Getting started](#getting-started)  
-* [Tutorial](#tutorial)  
+* [Tutorial](#tutorial)
+  * [Construction](#construction)
+  * [Capacity operations](#capacity-operations)
 * [Reference](#reference)
   * [Virtual allocator requirements](#virtual-allocator-requirements)
   * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
