@@ -108,9 +108,9 @@ interface. The two most important differences are:
 
 * On construction, `virtual_vector` accepts a _maximum capacity_ argument indicating the
 maximum size the container could potentially attain. The container reserves a
-contiguous _virtual address range_ fir for the maximum capacity,
+contiguous _virtual address range_ fit for the maximum capacity,
 where the actual physical memory will be mapped
-as needed; this reservation mechanism in itself does not allocate memory.
+as needed; this reservation mechanism in itself does not allocate storage memory.
 * When the capacity needs to grow, `virtual_vector` allocates more memory just as
 `std::vector` does, but this gets mapped next to the preexisting buffer, so that
 elements are not relocated in the process. More precisely, `virtual_vector::data()`
@@ -122,7 +122,42 @@ to remaining elements, either.
 
 ### Construction
 
-[TBW]
+All the constructors of `virtual_allocator` (except copy/move) require a first
+argument that specifies the container's maximum capacity:
+
+```cpp
+  using virtual_vector = boost::container::virtual_vector<int>;
+
+  // max capacity = 1M, capacity = 0, empty
+  virtual_vector v0(1'000'000);        
+
+  // max capacity = 1M, 1'000 default-constructed ints
+  virtual_vector v1(1'000'000, 1'000); 
+
+  // max capacity = 1M, populated with content from data
+  virtual_vector v2(1'000'000, data.begin(), data.end());
+
+  // 2'000 elements go beyond the maximum capacity --> throws at construction
+  virtual_vector v3(1'000, 2'000, 42); 
+
+  // max capacity = 0 --> any further insertion operation will throw
+  virtual_vector v4(0); 
+```
+
+`v4` deserves some commentary: a `virtual_vector` constructed with a maximum capacity
+of zero has very little use, as it can't hold any element; on the other hand,
+this particular construction call is guaranteed not to throw, which can be convenient
+when we need a `virtual_constructor` built as part of some data structure
+before we know which maximum capacity to assign it:
+
+```cpp
+  virtual_vector v4(0); // doesn't throw
+
+  //...
+
+  v4 = virtual_vector(10'000'000); // now its maximum capacity is 10M
+```
+
 
 ### Capacity operations
 
@@ -130,8 +165,8 @@ to remaining elements, either.
 maximum capacity), `capacity`, `resize`, `reserve` and `shrink_to_fit`. Compared with
 `std::vector`, `virtual_vector` provides extra guarantees:
 
-* `resize`, `reserve` and `shrink_to_fit` never relocate existing elements and maintain
-the validity of pointers to elements and iterators to surviving elements.
+* `resize`, `reserve` and `shrink_to_fit` never relocate existing elements and
+maintain the validity of pointers, references and iterators to surviving elements.
 * `reserve` can be used to _reduce_ the capacity (`std::vector::reserve` only increases it). `reserve(0)`
 on an empty `virtual_vector` effectively deallocates all its element storage without
 releasing the virtual address reservation.
