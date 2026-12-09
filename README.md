@@ -89,6 +89,9 @@ incrementally as elements are inserted.
 
 ## Getting started
 
+`boost::container::virtual_vector` uses the operating system's virtual memory facilities.
+Supported platforms: Windows, Linux, macOS and Cygwin; more POSIX-compliant operating systems may be added in the future.
+
 `boost::container::virtual_vector` depends on Boost. Consult the website [section](https://www.boost.org/doc/user-guide/getting-started.html) on how
 to install the entire Boost project or only the exact dependencies of `boost::container::virtual_vector`
 (`assert`, `config`, `container`, `core`, `intrusive`, `move`, `throw_exception`, `type_traits`).
@@ -104,18 +107,18 @@ compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
 interface. The two most important differences are:
 
 * On construction, `virtual_vector` accepts a _maximum capacity_ argument indicating the
-maximum size the container could potentially attain; as a general rule, you'll want to set
-this number well beyond your machine's physical memory so that this limit won't be met
-before the program runs out of physical memory. `virtual_vector` reserves a
-contiguous _virtual adress range_ where the actual physical memory will be mapped
+maximum size the container could potentially attain. The container reserves a
+contiguous _virtual address range_ fir for the maximum capacity,
+where the actual physical memory will be mapped
 as needed; this reservation mechanism in itself does not allocate memory.
 * When the capacity needs to grow, `virtual_vector` allocates more memory just as
 `std::vector` does, but this gets mapped next to the preexisting buffer, so that
 elements are not relocated in the process. More precisely, `virtual_vector::data()`
 stays the same no matter what the `virtual_vector`'s capacity is (except, of course,
 if the container is reassigned or swapped). Populating a `virtual_vector` with
-`push_back` does not invalidate pointers or iterators to preexisting elements;
-erasing from the tail does not invalidate pointers or iterators remaining elements, either.
+`push_back` does not invalidate pointers, references or iterators to preexisting elements;
+erasing from the tail does not invalidate pointers, references or iterators
+to remaining elements, either.
 
 ### Construction
 
@@ -128,11 +131,12 @@ maximum capacity), `capacity`, `resize`, `reserve` and `shrink_to_fit`. Compared
 `std::vector`, `virtual_vector` provides extra guarantees:
 
 * `resize`, `reserve` and `shrink_to_fit` never relocate existing elements and maintain
-the validity of pointers to elements and iterators.
+the validity of pointers to elements and iterators to surviving elements.
 * `reserve` can be used to _reduce_ the capacity (`std::vector::reserve` only increases it). `reserve(0)`
-on an empty `virtual_vector` effectively deallocates all its internal memory.
-* `shrink_to_fit` is `noexcept` and reduces the capacity without any extra allocation. In fact, `v.shrink_to_fit()`
-is basically equivalent to calling `v.reserve(v.size())`.
+on an empty `virtual_vector` effectively deallocates all its element storage without
+releasing the virtual address reservation.
+* `shrink_to_fit` is `noexcept` and reduces the capacity (if possible) without any extra allocation.
+In fact, `v.shrink_to_fit()` is entirely equivalent to calling `v.reserve(v.size())`.
 
 ## Reference
 
