@@ -220,7 +220,7 @@ will reserve $\frac{1}{3,900}$ of the virtual space and would only hit its
 maximum capacity at about the time it is taking the machine's entire physical memory for itself,
 making the maximum capacity unlikely to be the limiting factor in practice.
 This is perfectly reasonable if you're using a handful of such `virtual_vector`s, but
-not so if it is thousands of them (and impossible beyond ~3,900): in this case you may want 
+not if it is thousands of them (and impossible beyond ~3,900): in this case you may want 
 to rely on a tighter estimation of an upper bound for your acceptable input size. In general,
 `virtual_vector` may not be an appropriate choice when you have many of them in the same
 program, where "many" means "their combined maximum capacity takes a significant
