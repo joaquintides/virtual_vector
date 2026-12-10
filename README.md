@@ -216,19 +216,19 @@ the limits that your program's logic or the underlying machines dictate.
 
 Consider a machine with 128 TiB of 64-bit virtual address space (Windows and most Linux setups)
 and 32 GiB of RAM: a `virtual_vector<int32_t>` with a maximum capacity of 9 billion elements
-will occupy $\frac{1}{3,900}$ of the virtual space and would only hit its
+will reserve $\frac{1}{3,900}$ of the virtual space and would only hit its
 maximum capacity at about the time it is taking the machine's entire physical memory for itself,
-which is unlikely to happen before the program exits for some other reason.
+making the maximum capacity unlikely to be the limiting factor in practice.
 This is perfectly reasonable if you're using a handful of such `virtual_vector`s, but
-not so if it is thousands of them (and impossible beyond 3,900): in this case you may want 
+not so if it is thousands of them (and impossible beyond ~3,900): in this case you may want 
 to rely on a tighter estimation of an upper bound for your acceptable input size. In general,
-`virtual_vector` is not an appropriate choice when you have many of them in the same
+`virtual_vector` may not be an appropriate choice when you have many of them in the same
 program, where "many" means "their combined maximum capacity takes a significant
 portion of the process' virtual address space".
 
-In 32-bit mode, the situation is more complicated: with a virtual memory space of around
+In 32-bit mode, the situation is more complicated: with a virtual address space of around
 2-4 GiB, it is typically this space that is at a premium rather than physical memory.
-If we decide to dedicate 1 % of the available virtual memory space to
+If we decide to dedicate 1 % of the available virtual address space to
 a `virtual_vector<int32_t>`, that would yield a maximum capacity of 5-10 million elements.
 
 ## Reference
