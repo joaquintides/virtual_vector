@@ -19,6 +19,7 @@ spikes associated with reallocation.
 * [Tutorial](#tutorial)
   * [Construction](#construction)
   * [Capacity operations](#capacity-operations)
+  * [How to choose the maximum capacity](#how-to-choose-the-maximum-capacity)
 * [Reference](#reference)
   * [Virtual allocator requirements](#virtual-allocator-requirements)
   * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
@@ -210,12 +211,25 @@ In fact, `v.shrink_to_fit()` is entirely equivalent to calling `v.reserve(v.size
 
 ### How to choose the maximum capacity
 
-A general rule of thumb is: choose the maximum capacity above, bot not way above,
+A basic rule of thumb is: put the maximum capacity above, but not way above,
 the limits that your program's logic or the underlying machines dictate.
-Consider a machine with 128 TiB of 64-bit virtual address space (Windows and most Linux setups)
-and 32 GiB of RAM: a `virtual_vector<int>` with a maximum capacity of 9 billion elements
-will occupy only $1 / 3,900$  pepe $\sqrt{3x-1}+(1+x)^2$
 
+Consider a machine with 128 TiB of 64-bit virtual address space (Windows and most Linux setups)
+and 32 GiB of RAM: a `virtual_vector<int32_t>` with a maximum capacity of 9 billion elements
+will occupy $\frac{1}{3,900}$ of the virtual space and would only hit its
+maximum capacity at about the time it is taking the machine's entire physical memory for itself,
+which is unlikely to happen before the program exits for some other reason.
+This is perfectly reasonable if you're using a handful of such `virtual_vector`s, but
+not so if it is thousands of them (and impossible beyond 3,900): in this case you may want 
+to rely on a tighter estimation of an upper bound for your acceptable input size. In general,
+`virtual_vector` is not an appropriate choice when you have many of them in the same
+program, where "many" means "their combined maximum capacity takes a significant
+portion of the process' virtual address space".
+
+In 32-bit mode, the situation is more complicated: with a virtual memory space of around
+2-4 GiB, it is typically this space that is at a premium rather than physical memory.
+If we decide to dedicate 1 % of the available virtual memory space to
+a `virtual_vector<int32_t>`, that would yield a maximum capacity of 5-10 million elements.
 
 ## Reference
 
