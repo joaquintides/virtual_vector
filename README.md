@@ -105,30 +105,35 @@ compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
 
 ## Virtual memory 101
 
-The _address space_ of a modern operating system's user process, that is, the number of different
-memory positions the process can potentially refer to, varies from 2 to 4 GiB in 
-32-bit architectures, and from 512 GiB to 4 PiB in 64-bit architectures, with 128 TiB being a
-very usual size for mainstream systems. This address space is _virtual_, meaning that a particular
+The _address space_ of a modern operating system's user process, that is, 
+the range of memory addresses the process can potentially refer to, is typically 
+between 2 and 4 GiB for 32-bit processes, and can be several orders of magnitude 
+larger for 64-bit processes, with 128 TiB being a common size on mainstream systems.
+This address space is _virtual_, meaning that a particular
 memory position as seen by the process is mapped by the OS/HW to a different position 
 in the machine's actual RAM space. Virtual memory schemes work with memory chunks called _pages_, 
-with typical sizes of 4 to 64 KiB. The main goal of virtual memory is to reduce fragmentation when multiple processes
-are taking memory from and releasing memory to the same RAM pool. Additionally,
-virtual memory algorithms can increase the effective total space available to processes
-by backing up cold memory pages to secondary storage (which can result in the familiar
-and annoying phenomenon known as [thrashing](https://en.wikipedia.org/wiki/Thrashing_(computer_science))).
+with typical sizes of 4 to 64 KiB. 
+Virtual memory provides each process with its own address space, independently of
+other processes and of the physical layout of RAM. In particular, contiguous regions
+of virtual memory need not correspond to contiguous regions of physical memory,
+which greatly reduces physical memory fragmentation.
 
 To use dynamic memory, a process follows a multi-step protocol with the underlying OS:
 
 * _Reserve_ a virtual address range:
-The OS locates the returned range within an unused portion of the process virtual memory address space.
-No physical memory is mapped yet.
-* _Commit_ one or more pages within the address range: this is the step where the OS looks for
-available RAM pages and maps them to the virtual address range.
-* _Decommit_ pages within the virtual address range when no longer needed: The OS unmaps the associated RAM pages.
-* _Release_ the virtual address range.
+the OS locates an unused region of the process's virtual address space.
+No physical storage is allocated for the range.
+* _Commit_ one or more pages within the address range: the pages become available for use
+by the process. Physical memory is typically allocated and mapped on first access,
+transparently to the process.
+* _Decommit_ within the virtual address range when no longer needed: their contents
+are discarded and the associated storage can be reclaimed, but the virtual address range
+remains reserved.
+* _Release_ the virtual address range, making it available for subsequent reservations.
 
-In C and C++, all of this is done transparently and efficiently by `malloc` and `free. 
-But the underlying OS facilities (`VirtualAlloc` in Windows, `mmap` in POSIX systems), can be
+In C and C++, `malloc` and `free` manage these mechanisms transparently to handle
+the virtual memory needed by their in-process allocation algorithms.
+But the underlying OS facilities (`VirtualAlloc` on Windows, `mmap` on POSIX systems), can be
 accessed directly by the user's code.
 
 ## Tutorial
