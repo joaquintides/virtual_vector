@@ -144,7 +144,7 @@ interface. The two most important differences are:
 
 * On construction, `virtual_vector` accepts a _maximum capacity_ argument indicating the
 maximum size the container could potentially attain. The container reserves a
-contiguous _virtual address range_ fit for the maximum capacity,
+contiguous virtual address range fit for the maximum capacity,
 where the actual physical memory will be mapped
 as needed; this reservation mechanism in itself does not allocate storage memory.
 * When the capacity needs to grow, `virtual_vector` allocates more memory just as
