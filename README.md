@@ -208,6 +208,15 @@ releasing the virtual address reservation.
 * `shrink_to_fit` is `noexcept` and reduces the capacity (if possible) without any extra allocation.
 In fact, `v.shrink_to_fit()` is entirely equivalent to calling `v.reserve(v.size())`.
 
+### How to choose the maximum capacity
+
+A general rule of thumb is: choose the maximum capacity above, bot not way above,
+the limits that your program's logic or the underlying machines dictate.
+Consider a machine with 128 TiB of 64-bit virtual address space (Windows and most Linux setups)
+and 32 GiB of RAM: a `virtual_vector<int>` with a maximum capacity of 9 billion elements
+will occupy only $1 / 3,900$  pepe $\sqrt{3x-1}+(1+x)^2$
+
+
 ## Reference
 
 ### Virtual allocator requirements
