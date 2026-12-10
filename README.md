@@ -14,7 +14,8 @@ the underlying operating system's virtual memory facilities. For large numbers o
 spikes associated with reallocation.
 
 * [Introduction](#introduction)
-* [Getting started](#getting-started)  
+* [Getting started](#getting-started)
+* [Virtual memory 101](#virtual-memory-101)
 * [Tutorial](#tutorial)
   * [Construction](#construction)
   * [Capacity operations](#capacity-operations)
@@ -126,14 +127,14 @@ No physical storage is allocated for the range.
 * _Commit_ one or more pages within the address range: the pages become available for use
 by the process. Physical memory is typically allocated and mapped on first access,
 transparently to the process.
-* _Decommit_ within the virtual address range when no longer needed: their contents
+* _Decommit_ pages within the virtual address range when no longer needed: their contents
 are discarded and the associated storage can be reclaimed, but the virtual address range
 remains reserved.
 * _Release_ the virtual address range, making it available for subsequent reservations.
 
 In C and C++, `malloc` and `free` manage these mechanisms transparently to handle
 the virtual memory needed by their in-process allocation algorithms.
-But the underlying OS facilities (`VirtualAlloc` on Windows, `mmap` on POSIX systems), can be
+But the underlying OS facilities (`VirtualAlloc` on Windows, `mmap` on POSIX systems) can be
 accessed directly by the user's code.
 
 ## Tutorial
@@ -175,7 +176,7 @@ argument that specifies the container's maximum capacity:
   // 2'000 elements go beyond the maximum capacity --> throws at construction
   virtual_vector v3(1'000, 2'000, 42); 
 
-  // max capacity = 0 --> any further insertion operation will throw
+  // max capacity = 0 --> any attempt to insert an element will throw
   virtual_vector v4(0); 
 ```
 
