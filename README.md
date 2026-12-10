@@ -103,6 +103,34 @@ The library has been verified to work with GCC 4.8, Clang 3.5 and Visual Studio 
 (and later versions of those). You can check that your environment is correctly set up by
 compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
 
+## Virtual memory 101
+
+The _address space_ of a modern operating system's user process, that is, the number of different
+memory positions the process can potentially refer to, varies from 2 to 4 GiB in 
+32-bit architectures, and from 512 GiB to 4 PiB in 64-bit architectures, with 128 TiB being a
+very usual size for mainstream systems. This address space is _virtual_, meaning that a particular
+memory position as seen by the process is mapped by the OS/HW to a different position 
+in the machine's actual RAM space. Virtual memory schemes work with memory chunks called _pages_, 
+with typical sizes of 4 to 64 KiB. The main goal of virtual memory is to reduce fragmentation when multiple processes
+are taking memory from and releasing memory to the same RAM pool. Additionally,
+virtual memory algorithms can increase the effective total space available to processes
+by backing up cold memory pages to secondary storage (which can result in the familiar
+and annoying phenomenon known as [thrashing](https://en.wikipedia.org/wiki/Thrashing_(computer_science))).
+
+To use dynamic memory, a process follows a multi-step protocol with the underlying OS:
+
+* _Reserve_ a virtual address range:
+The OS locates the returned range within an unused portion of the process virtual memory address space.
+No physical memory is mapped yet.
+* _Commit_ one or more pages within the address range: this is the step where the OS looks for
+available RAM pages and maps them to the virtual address range.
+* _Decommit_ pages within the virtual address range when no longer needed: The OS unmaps the associated RAM pages.
+* _Release_ the virtual address range.
+
+In C and C++, all of this is done transparently and efficiently by `malloc` and `free. 
+But the underlying OS facilities (`VirtualAlloc` in Windows, `mmap` in POSIX systems), can be
+accessed directly by the user's code.
+
 ## Tutorial
 
 `boost::container::virtual_vector` behaves like a `std::vector` and has nearly the same
