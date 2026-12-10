@@ -228,8 +228,8 @@ portion of the process' virtual address space".
 
 In 32-bit mode, the situation is more complicated: with a virtual address space of around
 2-4 GiB, it is typically this space that is at a premium rather than physical memory.
-If we decide to dedicate 1 % of the available virtual address space to
-a `virtual_vector<int32_t>`, that would yield a maximum capacity of 5-10 million elements.
+If we decide to dedicate 10 % of the available virtual address space to
+a `virtual_vector<int32_t>`, that would yield a maximum capacity of 50-100 million elements.
 
 ## Reference
 
