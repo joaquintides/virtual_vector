@@ -224,7 +224,7 @@ not if it is thousands of them (and impossible beyond ~3,900): in this case you 
 to rely on a tighter estimation of an upper bound for your acceptable input size. In general,
 `virtual_vector` may not be an appropriate choice when you have many of them in the same
 program, where "many" means "their combined maximum capacity takes a significant
-portion of the process' virtual address space".
+portion of the process's virtual address space".
 
 In 32-bit mode, the situation is more complicated: with a virtual address space of around
 2-4 GiB, it is typically this space that is at a premium rather than physical memory.
