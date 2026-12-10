@@ -212,7 +212,7 @@ In fact, `v.shrink_to_fit()` is entirely equivalent to calling `v.reserve(v.size
 ### How to choose the maximum capacity
 
 A basic rule of thumb is: put the maximum capacity above, but not way above,
-the limits that your program's logic or the underlying machines dictate.
+the limits that your program's logic or the underlying machine dictate.
 
 Consider a machine with 128 TiB of 64-bit virtual address space (Windows and most Linux setups)
 and 32 GiB of RAM: a `virtual_vector<int32_t>` with a maximum capacity of 9 billion elements
