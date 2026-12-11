@@ -42,7 +42,8 @@ spikes associated with reallocation.
     * [Swap](#swap)
     * [Erasure](#erasure)
     * [Comparison](#comparison)
-
+* [Bibliography](#bibliography)
+ 
 ## Introduction
 
 Suppose we want to store a large incoming stream of data of unknown size, efficiently
@@ -328,8 +329,9 @@ reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
 
 ## Prior work
 
-Several libraries exist that explore the same core idea of using virtual memory for stable buffer growth.
-The following list is not exhaustive:
+Bakc in 2006, [Dries Kimpet et al.](https://onlinelibrary.wiley.com/doi/10.1155/2006/690694)
+explore the notion of using virtual memory for stable buffer growth. Some libraries
+provide implementations of this core idea. The following list is not exhaustive:
 
 * [`pinned_vector`](https://github.com/mknejp/vmcontainer) (Jakob Schweißhelm and Miro Knejp, 2018).
 * [`virtual_vec`](https://github.com/kkuehlz/virtual_vec) (Kevin Kuehler, 2021).
@@ -350,8 +352,12 @@ and [N2045](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2045.html)
 to the classical C++ allocator interface to support opportunistic `realloc`-style buffer growth, and
 [Boost.Container extended allocators](https://www.boost.org/doc/libs/latest/doc/html/container/extended_allocators.html)
 implement an evolution of these proposals.
-Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) ofers a catalog of extended allocators following this design 
+Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) offers a catalog of extended allocators following this design 
 and provides virtual memory-based containers without guarantees of address stability.
+
+Arguably, the main conceptual innovation presented by 
+`boost::container::virtual_vector` is the introduction of a C++ model
+for _virtual allocators_ that extends naturally the classical C++ allocator framework.
 
 ## Reference
 
@@ -1433,3 +1439,15 @@ _Preconditions_: Either `T` models
 or `operator<` is defined for values of type `const T` and establishes a total ordering.<br/>
 _Returns_: <code class="language-cpp">std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), <a href="https://en.cppreference.com/cpp/standard_library/synth-three-way"><i>synth-three-way</i></a>)</code>.<br/>
 _Complexity_: Linear in `std::min(x.size(), y.size())`.
+
+## Bibliography
+
+* Howard E. Hinnant, [Upgrading the Interface of Allocators using API Versioning](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1953.html), WG21 paper N1953 (2006).
+* Dries Kimpe, Stefan Vandewalle and Stefaan Poedts, [EVector: An efficient vector implementation – Using virtual memory for improving memory](https://doi.org/10.1155/2006/690694), Scientific Programming, vol. 14, no. 2, pp. 45–59 (2006).
+* Ion Gaztañaga, [Improving STL Allocators](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2045.html), WG21 paper N2045 (2006).
+* Blaž Rojc and Matjaž Depolli, [A Resizable C++ Container using Virtual Memory](https://doi.org/10.5220/0010557104810488), Proceedings of the 16th International Conference on Software Technologies (ICSOFT), pp. 481–488 (2021).
+* Ginger Bill, [Virtual Memory](https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/), Memory Allocation Strategies, part 7 (2026).
+* Wikipedia, [Virtual memory](https://en.wikipedia.org/wiki/Virtual_memory).
+* Microsoft Learn, [Virtual Address Space](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space).
+* Microsoft Learn, [`VirtualAlloc`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc) and [`VirtualFree`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree).
+* Linux manual pages, [`mmap` and `munmap`](https://man7.org/linux/man-pages/man2/mmap.2.html), [`mprotect`](https://man7.org/linux/man-pages/man2/mprotect.2.html) and [`madvise`](https://man7.org/linux/man-pages/man2/madvise.2.html).
