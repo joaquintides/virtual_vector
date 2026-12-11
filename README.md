@@ -20,7 +20,8 @@ spikes associated with reallocation.
   * [Construction](#construction)
   * [Capacity operations](#capacity-operations)
   * [How to choose the maximum capacity](#how-to-choose-the-maximum-capacity)
-* [Benchmarks](#benchmarks) 
+* [Benchmarks](#benchmarks)
+* [Prior work](#prior-work)
 * [Reference](#reference)
   * [Virtual allocator requirements](#virtual-allocator-requirements)
   * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
@@ -324,7 +325,28 @@ it only as a reference point. The population code itself is basically equivalent
 (a memory commit system call); from `n` = 1M on, both perform about the same.
 * Warm reserve: as in warm growth, differences are well explained by the different
 reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
-    
+
+## Prior work
+
+Several libraries exist that explore the same core ieda of using virtual memory for stable buffer growth.
+The following list is not exahustive:
+
+* [`pinned_vector`](https://github.com/mknejp/vmcontainer) (Jakob Schweißhelm and Miro Knejp 2018).
+* [`virtual_vec`](https://github.com/kkuehlz/virtual_vec) (Kevin Kuehler 2021).
+* [`VirtualMemoryContainer`](https://www.scitepress.org/Papers/2021/105571/105571.pdf) (Blaž Rojc and Matjaž Depolli 2021).
+* [`virtual_buffer::vec`](https://github.com/vulkano-rs/virtual-buffer) (Rust) (@marc0246 2024).
+
+The first two containers use virtual memory facilities without any intermediary abstraction
+such as `boost::container::virtual_allocator`. The paper describing `VirtualMemoryContainer`
+mentions the possibility of such encapsulation without developing it further.
+`virtual_buffer::vec` does rely on a `virtual_buffer::Allocation` component.
+
+Ion Gaztañaga's WG21 paper [N1953](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1953.html) (2006)
+explores extensions to the classical C++ allocator interface to provide some form of
+opportunistic `realloc`-style buffer growth: [`psi::vm`](https://github.com/psiha/vm)
+(Domagoj Šarić 2016) follows on that design to provide many sorts of virtual memory-based (unstable)
+containers.
+
 ## Reference
 
 ### Virtual allocator requirements
