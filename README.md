@@ -305,7 +305,7 @@ relocates and its latency spikes stay roughly constant or grow much more slowly.
 latency spikes are up to ~10x smaller for `n` = 10K and, for `n` = 10M, around 1,000-6,000x
 smaller on Linux, 100-150x on Windows and 20-50x on macOS.
 The advantage is less prominent on macOS, and to a lesser extent on Windows, because
-memory committment time seems to grow with the number of pages committed, whereas on
+memory commitment time seems to grow with the number of pages committed, whereas on
 Linux committing cost is approximately constant.
 The dramatic reduction of maximum latencies is arguably the most salient feature of `virtual_vector`.
 * Warm growth: in this less common scenario, the results basically show the different
@@ -321,8 +321,7 @@ is the ability to grow without relocation when the input size is not known; we p
 it only as a reference point. The population code itself is basically equivalent in both containers
 (including page faulting), so differences come from the reserve mechanisms. For small
 `n`, `std::vector`'s reserve (a heap allocation) tends to be faster than `virtual_vector`'s
-(a memory commit system call); from `n` = 1M on, both perform about the same, except on
-Windows, where `virtual_vector` is consistently faster for `int`.
+(a memory commit system call); from `n` = 1M on, both perform about the same.
 * Warm reserve: as in warm growth, differences are well explained by the different
 reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
     
