@@ -328,24 +328,25 @@ reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
 
 ## Prior work
 
-Several libraries exist that explore the same core ieda of using virtual memory for stable buffer growth.
-The following list is not exahustive:
+Several libraries exist that explore the same core idea of using virtual memory for stable buffer growth.
+The following list is not exhaustive:
 
-* [`pinned_vector`](https://github.com/mknejp/vmcontainer) (Jakob Schweißhelm and Miro Knejp 2018).
-* [`virtual_vec`](https://github.com/kkuehlz/virtual_vec) (Kevin Kuehler 2021).
-* [`VirtualMemoryContainer`](https://www.scitepress.org/Papers/2021/105571/105571.pdf) (Blaž Rojc and Matjaž Depolli 2021).
-* [`virtual_buffer::vec`](https://github.com/vulkano-rs/virtual-buffer) (Rust) (@marc0246 2024).
+* [`pinned_vector`](https://github.com/mknejp/vmcontainer) (Jakob Schweißhelm and Miro Knejp, 2018).
+* [`virtual_vec`](https://github.com/kkuehlz/virtual_vec) (Kevin Kuehler, 2021).
+* [`VirtualMemoryContainer`](https://www.scitepress.org/Papers/2021/105571/105571.pdf) (Blaž Rojc and Matjaž Depolli, 2021).
+* [`virtual_buffer::vec`](https://github.com/vulkano-rs/virtual-buffer) (@marc0246, 2024) (Rust).
 
-The first two containers use virtual memory facilities without any intermediary abstraction
+`pinned_vector` uses virtual memory facilities without any intermediary abstraction
 such as `boost::container::virtual_allocator`. The paper describing `VirtualMemoryContainer`
 mentions the possibility of such encapsulation without developing it further.
-`virtual_buffer::vec` does rely on a `virtual_buffer::Allocation` component.
+`virtual_vec` and  `virtual_buffer::vec` do rely on encapsulating components
+`Memory` and `virtual_buffer::Allocation`, respectively.
 
-Ion Gaztañaga's WG21 paper [N1953](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1953.html) (2006)
-explores extensions to the classical C++ allocator interface to provide some form of
-opportunistic `realloc`-style buffer growth: [`psi::vm`](https://github.com/psiha/vm)
-(Domagoj Šarić 2016) follows on that design to provide many sorts of virtual memory-based (unstable)
-containers.
+WG21 papers [N1953](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1953.html) (Howard Hinnant, 2006)
+and [N2045](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2045.html) (Ion Gaztañaga, 2006) explore extensions 
+to the classical C++ allocator interface to support opportunistic `realloc`-style buffer growth.
+Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) implements extended allocators following this design 
+and also provides virtual memory-based containers without guarantees of address stability.
 
 ## Reference
 
