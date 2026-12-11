@@ -340,7 +340,7 @@ The following list is not exhaustive:
 component. `VirtualMemoryContainer` accesses virtual memory facilities directly,
 though the associated paper mentions the possibility of encapsulation without 
 developing it further.
-`virtual_vec` and  `virtual_buffer::vec` rely on components
+`virtual_vec` and `virtual_buffer::vec` rely on components
 `Memory` and `virtual_buffer::Allocation`, respectively.
 In all cases, the virtual memory management abstractions used do not follow the
 C++ allocator framework.
@@ -349,9 +349,9 @@ WG21 papers [N1953](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n19
 and [N2045](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2045.html) (Ion Gaztañaga, 2006) explore extensions 
 to the classical C++ allocator interface to support opportunistic `realloc`-style buffer growth, and
 [Boost.Container extended allocators](https://www.boost.org/doc/libs/latest/doc/html/container/extended_allocators.html)
-provide an implementation of the proposal.
-Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) implements extended allocators following this design 
-as the foundation of virtual memory-based containers without guarantees of address stability.
+implement an evolution of these proposals.
+Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) ofers a catalog of extended allocators following this design 
+and provides virtual memory-based containers without guarantees of address stability.
 
 ## Reference
 
