@@ -336,17 +336,22 @@ The following list is not exhaustive:
 * [`VirtualMemoryContainer`](https://www.scitepress.org/Papers/2021/105571/105571.pdf) (Blaž Rojc and Matjaž Depolli, 2021).
 * [`virtual_buffer::vec`](https://github.com/vulkano-rs/virtual-buffer) (@marc0246, 2024) (Rust).
 
-`pinned_vector` uses virtual memory facilities without any intermediary abstraction
-such as `boost::container::virtual_allocator`. The paper describing `VirtualMemoryContainer`
-mentions the possibility of such encapsulation without developing it further.
-`virtual_vec` and  `virtual_buffer::vec` do rely on encapsulating components
+`pinned_vector` encapsulates virtual memory management within a `vm::page_stack`
+component. `VirtualMemoryContainer` accesses virtual memory facilities directly,
+though the associated paper mentions the possibility of encapsulation without 
+developing it further.
+`virtual_vec` and  `virtual_buffer::vec` rely on components
 `Memory` and `virtual_buffer::Allocation`, respectively.
+In all cases, the virtual memory management abstractions used do not follow the
+C++ allocator framework.
 
 WG21 papers [N1953](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1953.html) (Howard Hinnant, 2006)
 and [N2045](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2045.html) (Ion Gaztañaga, 2006) explore extensions 
-to the classical C++ allocator interface to support opportunistic `realloc`-style buffer growth.
+to the classical C++ allocator interface to support opportunistic `realloc`-style buffer growth, and
+[Boost.Container extended allocators](https://www.boost.org/doc/libs/latest/doc/html/container/extended_allocators.html)
+provide an implementation of the proposal.
 Domagoj Šarić's [`psi::vm`](https://github.com/psiha/vm) (2016) implements extended allocators following this design 
-and also provides virtual memory-based containers without guarantees of address stability.
+as the foundation of virtual memory-based containers without guarantees of address stability.
 
 ## Reference
 
