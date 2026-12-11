@@ -141,6 +141,8 @@ the virtual memory needed by their in-process allocation algorithms.
 But the underlying OS facilities (`VirtualAlloc` on Windows, `mmap` on POSIX systems) can be
 accessed directly by the user's code.
 
+See the [bibliography](#bibliography) for further reading on virtual memory
+
 ## Tutorial
 
 `boost::container::virtual_vector` behaves like a `std::vector` and has nearly the same
@@ -329,7 +331,7 @@ reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
 
 ## Prior work
 
-Bakc in 2006, [Dries Kimpet et al.](https://onlinelibrary.wiley.com/doi/10.1155/2006/690694)
+Back in 2006, [Dries Kimpe et al.](https://onlinelibrary.wiley.com/doi/10.1155/2006/690694)
 explore the notion of using virtual memory for stable buffer growth. Some libraries
 provide implementations of this core idea. The following list is not exhaustive:
 
