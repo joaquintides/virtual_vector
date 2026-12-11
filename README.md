@@ -20,6 +20,7 @@ spikes associated with reallocation.
   * [Construction](#construction)
   * [Capacity operations](#capacity-operations)
   * [How to choose the maximum capacity](#how-to-choose-the-maximum-capacity)
+* [Benchmarks](#benchmarks) 
 * [Reference](#reference)
   * [Virtual allocator requirements](#virtual-allocator-requirements)
   * [`<boost/container/virtual_allocator.hpp>`](#boostcontainervirtual_allocatorhpp)
@@ -231,6 +232,103 @@ In 32-bit mode, the situation is more complicated: with a virtual address space 
 If we decide to dedicate 10 % of the available virtual address space to
 a `virtual_vector<int32_t>`, that would yield a maximum capacity of 50-100 million elements.
 
+## Benchmarks
+
+Performance-wise, the most interesting operation is growing a `virtual_vector` from 0 to `n`
+elements via `push_back`. We measure this scenario for `boost::container::virtual_vector<value_type>`
+against `std::vector<value_type>` for `n` = 10K, 100K, 1M and 10M and two different `value_type`s:
+
+* `int`,
+* `big_object`, a 32-byte trivially copyable type with four `double`s.
+
+Environments tested:
+
+* GCC 14.2 (Ubuntu, x86-64, libstdc++),
+* Clang 18.1 (Ubuntu, x86-64, libstdc++),
+* Visual Studio 2026 (Windows, x64, Microsoft STL),
+* Apple clang 21 (macOS, ARM64, libc++).
+
+Setups:
+
+* Cold growth: storage is evicted from memory between runs. This is the most realistic
+  case, as vector population is usually done against cold memory.
+* Cold growth, max latency: the longest time taken by a single `push_back` during cold growth.
+* Warm growth: no memory cooling between runs.
+* Cold reserve: `reserve(n)` is issued before population, and storage is evicted between runs.
+* Warm reserve: `reserve(n)`, no memory cooling.
+
+Results are given as the ratio of `virtual_vector` to `std::vector` execution times
+(lower is better for `virtual_vector`). Times are medians over 41, 31, 21 and 11 runs for
+increasing `n` (the minimum, for max latency).
+The benchmarks are run on virtual servers via GitHub Actions, so absolute figures can vary
+considerably between runs (relative ones less so, except at `n` = 10K) depending on
+virtualization noise and the exact machines selected for a particular run: use the
+following charts as an indication of general trends.
+
+Source code in [`benchmark/benchmark_push_back.cpp`](benchmark/benchmark_push_back.cpp).
+Full results in a [dedicated repo](https://github.com/joaquintides/virtual_vector_benchmarks).
+
+**`value_type` = `int`**
+
+<p>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_int/cold_growth.png" width="440" alt="cold growth, int">
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_int/cold_growth_max_latency.png" width="440" alt="cold growth, max latency, int">
+<br/>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_int/warm_growth.png" width="440" alt="warm growth, int">
+<br/>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_int/cold_reserve.png" width="440" alt="cold reserve, int">
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_int/warm_reserve.png" width="440" alt="warm reserve, int">
+</p>
+
+**`value_type` = `big_object`**
+
+<p>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_big_object/cold_growth.png" width="440" alt="cold growth, big_object">
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_big_object/cold_growth_max_latency.png" width="440" alt="cold growth, max latency, big_object">
+<br/>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_big_object/warm_growth.png" width="440" alt="warm growth, big_object">
+<br/>
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_big_object/cold_reserve.png" width="440" alt="cold reserve, big_object">
+<img src="https://raw.githubusercontent.com/joaquintides/virtual_vector_benchmarks/main/img/push_back_big_object/warm_reserve.png" width="440" alt="warm reserve, big_object">
+</p>
+
+**Discussion**
+
+* Cold growth shows that `virtual_vector` outperforms `std::vector` at large `n` due to its lack
+of element relocation at capacity growth points; in some environments (Visual Studio, macOS)
+the advantage is more notable for larger elements (`big_object` vs. `int`). For `n` = 10K the
+advantage is less obvious or nonexistent: for small allocations `std::allocator`/`malloc` typically does not call the OS for
+new memory but rather draws from its preexisting memory pool, whereas `virtual_vector` pays a
+small fixed cost for committing memory via a system call; also, the benchmark's cooling
+mechanism (based on `DiscardVirtualMemory` on Windows, `madvise(..., MADV_DONTNEED)` on Linux,
+`mmap` remapping on macOS) only affects the _last_ buffer used by `std::vector` during growth.
+* Cold growth, max latency: in the case of `std::vector`, the maximum latency is dominated
+by element relocation, which grows linearly with `n`, whereas `virtual_vector` never
+relocates and its latency spikes stay roughly constant. As a consequence, `virtual_vector`
+latency spikes are up to ~10x smaller for `n` = 10K and, for `n` = 10M, around 1,000-6,000x
+smaller on Linux, 100-150x on Windows and 20-50x on macOS.
+The advantage is less prominent on macOS, and to a lesser extent on Windows, because
+memory committing time seems to grow with the number of pages committed, whereas on
+Linux committing cost is approximately constant.
+The dramatic reduction of maximum latencies is arguably the most salient feature of `virtual_vector`.
+* Warm growth: in this less common scenario, the results basically show the different
+memory reuse policies of `std::allocator`/`malloc` and `boost::container::virtual_allocator`:
+`malloc` draws from a preallocated pool for small allocations and only calls the system
+for larger, typically cold memory chunks, whereas `virtual_allocator` _always_ allocates
+cold memory chunks. On Linux, this explains why the break-even point is reached at a lower
+`n` the larger the size of `value_type`. On Windows `virtual_vector` wins
+at all sizes, whereas on macOS it never breaks even, as its `malloc` caches even large
+freed blocks for reuse.
+* Cold reserve: this scenario is not the intended use case for `virtual_vector`, whose main feature
+is the ability to grow without relocation when the input size is not known; we provide
+it only as a reference point. The population code itself is basically equivalent in both containers
+(including page faulting), so differences come from the reserve mechanisms. For small
+`n`, `std::vector`'s reserve (a heap allocation) tends to be faster than `virtual_vector`'s
+(a memory commit system call); from `n` = 1M on, both perform about the same, except on
+Windows, where `virtual_vector` is consistently faster for `int`.
+* Warm reserve: as in warm growth, differences are well explained by the different
+reuse policies of `std::allocator` and `boost::container::virtual_allocator`.
+    
 ## Reference
 
 ### Virtual allocator requirements
