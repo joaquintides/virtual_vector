@@ -20,6 +20,9 @@ spikes associated with reallocation.
   * [Construction](#construction)
   * [Capacity operations](#capacity-operations)
   * [How to choose the maximum capacity](#how-to-choose-the-maximum-capacity)
+  * [Debugging](#debugging)
+    * [Visual Studio Natvis](#visual-studio-natvis)
+    * [GDB Pretty-Printer](#gdb-pretty-printer) 
 * [Benchmarks](#benchmarks)
 * [Prior work](#prior-work)
 * [Reference](#reference)
@@ -235,6 +238,41 @@ In 32-bit mode, the situation is more complicated: with a virtual address space 
 2-4 GiB, it is typically this space that is at a premium rather than physical memory.
 If we decide to dedicate 10 % of the available virtual address space to
 a `virtual_vector<int32_t>`, that would yield a maximum capacity of 50-100 million elements.
+
+### Debugging
+
+#### Visual Studio Natvis
+
+Add the [`boost_virtual_vector.natvis`](extra/boost_virtual_vector.natvis) visualizer to your project to allow
+for user-friendly inspection of `boost::container::virtual_vector`s.
+
+<p align="center"><img src="doc/img/natvis.png" alt="Natvis window" /></p>
+
+#### GDB Pretty-Printer
+
+`boost::container::boost_virtual_vector` comes with a dedicated 
+[pretty-printer](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Pretty-Printing.html#Pretty-Printing)
+for visual inspection when debugging with GDB:
+
+```
+(gdb) print v
+$1 = boost::container::virtual_vector with {size = 5, capacity = 1024, max capacity = 10000} = {
+  10, 11, 12, 13, 14}
+(gdb) print v[3]
+$2 = 13
+```
+
+Remember to enable pretty-printing in GDB (typically a one-time setup):
+
+```
+(gdb) set print pretty on
+```
+
+And load the [`boost_virtual_vector_printers.py`](extra/boost_virtual_vector_printers.py) script before variable inspection:
+
+```
+(gdb) source <path-to-virtual_vector-repo>/extra/boost_virtual_vector_printers.py
+```
 
 ## Benchmarks
 
