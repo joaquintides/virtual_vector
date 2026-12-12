@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2026 Joaquin M Lopez Munoz.
+Distributed under the Boost Software License, Version 1.0. (See accompanying
+file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+-->
+
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+
+<!--
+Virtual allocator support: we require the virtual allocator's Natvis Type 
+element to provide two intrinsics, boost_data(const reservation_handle&) and
+boost_size(const reservation_handle&). These are equivalent to the
+virtual allocator's data() and size() member functions, except that 
+boost_data() returns a raw pointer rather than a potentially fancy pointer.
+If no such Natvis Type element is available but the virtual allocator's
+reservation_handle type is virtual_allocator<T>::reservation_handle,
+we fall back on that.
+-->
+
+<Type Name="boost::container::virtual_allocator&lt;*&gt;" Inheritable="false">
+	<Intrinsic Name="boost_data" Expression="h.data">
+		<Parameter Name="h" Type="const reservation_handle&amp;" />
+	</Intrinsic>
+	<Intrinsic Name="boost_size" Expression="h.size">
+		<Parameter Name="h" Type="const reservation_handle&amp;" />
+	</Intrinsic>
+</Type>
+
+<Type Name="boost::container::virtual_vector&lt;*&gt;" Inheritable="false">
+	<Intrinsic 
+		Name="allocator_address"
+		Expression="reinterpret_cast&lt;allocator_type*&gt;(static_cast&lt;allocator_base*&gt;(this))" 
+	/>
+	<Intrinsic Name="size" Expression="size_" />
+	<Intrinsic Name="max_capacity" Expression="max_capacity_" />
+
+	<!-- data/capacity fallbacks on boost::container::virtual_allocator::reservation_handle go first -->
+	<Intrinsic Name="data" Optional="true"
+		Expression="((boost::container::virtual_allocator&lt;$T1&gt;*)nullptr)-&gt;boost_data(h_)" 
+	/>
+	<Intrinsic Name="capacity" Optional="true"
+		Expression="((boost::container::virtual_allocator&lt;$T1&gt;*)nullptr)-&gt;boost_size(h_)" 
+	/>
+
+	<Intrinsic Name="data" Optional="true" Expression="allocator_address()-&gt;boost_data(h_)" />
+	<Intrinsic Name="capacity" Optional="true" Expression="allocator_address()-&gt;boost_size(h_)" />
+	<DisplayString>{{ size={size()} }}</DisplayString>
+	<Expand>
+		<Item Name="[capacity]" ExcludeView="simple">
+			capacity()
+		</Item>
+		<Item Name="[max_capacity]" ExcludeView="simple">
+			max_capacity()
+		</Item>
+		<Item Name="[allocator]" ExcludeView="simple">
+			*allocator_address()
+		</Item>
+		<ArrayItems>
+			<Size>size()</Size>
+			<ValuePointer>data()</ValuePointer>
+		</ArrayItems>
+	</Expand>
+</Type>
+
+</AutoVisualizer>
