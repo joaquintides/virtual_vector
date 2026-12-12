@@ -144,7 +144,7 @@ the virtual memory needed by their in-process allocation algorithms.
 But the underlying OS facilities (`VirtualAlloc` on Windows, `mmap` on POSIX systems) can be
 accessed directly by the user's code.
 
-See the [bibliography](#bibliography) for further reading on virtual memory
+See the [bibliography](#bibliography) for further reading on virtual memory.
 
 ## Tutorial
 
@@ -250,7 +250,7 @@ for user-friendly inspection of `boost::container::virtual_vector`s.
 
 #### GDB Pretty-Printer
 
-`boost::container::boost_virtual_vector` comes with a dedicated 
+`boost::container::virtual_vector` comes with a dedicated 
 [pretty-printer](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Pretty-Printing.html#Pretty-Printing)
 for visual inspection when debugging with GDB:
 
@@ -262,13 +262,7 @@ $1 = boost::container::virtual_vector with {size = 5, capacity = 1024, max capac
 $2 = 13
 ```
 
-Remember to enable pretty-printing in GDB (typically a one-time setup):
-
-```
-(gdb) set print pretty on
-```
-
-And load the [`boost_virtual_vector_printers.py`](extra/boost_virtual_vector_printers.py) script before variable inspection:
+Load the [`boost_virtual_vector_printers.py`](extra/boost_virtual_vector_printers.py) script before variable inspection:
 
 ```
 (gdb) source <path-to-virtual_vector-repo>/extra/boost_virtual_vector_printers.py
