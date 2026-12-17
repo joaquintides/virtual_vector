@@ -4,8 +4,8 @@
  * http://www.boost.org/LICENSE_1_0.txt)
  */
 
-#ifndef BOOST_CONTAINER_VECTOR_TEST_UTILITY_HPP
-#define BOOST_CONTAINER_VECTOR_TEST_UTILITY_HPP
+#ifndef BOOST_CONTAINER_VIRTUAL_VECTOR_TEST_UTILITY_HPP
+#define BOOST_CONTAINER_VIRTUAL_VECTOR_TEST_UTILITY_HPP
 
 #include <algorithm>
 #include <boost/container/virtual_vector.hpp>
