@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <boost/assert.hpp>
 #include <boost/config.hpp>
-#include <boost/container/detail/destroyers.hpp>
+#include <boost/container/allocator_traits.hpp>
 #include <boost/container/detail/mpl.hpp>
 #include <boost/container/detail/range_utils.hpp>
 #include <boost/container/virtual_allocator.hpp>
@@ -28,6 +28,13 @@
 #include <stdexcept>
 #include <type_traits>
 #include <utility>
+
+// TODO: remove if/when this lib is integrated in Boost.Container
+// (use of dtl::scoped_destructor, removed post Boost 1.93)
+#include <boost/version.hpp>
+#if BOOST_VERSION < 109300
+#include <boost/container/detail/destroyers.hpp>
+#endif
 
 #if defined(BOOST_NO_CXX20_HDR_CONCEPTS) || defined(BOOST_NO_CXX20_HDR_RANGES)
 #define BOOST_CONTAINER_VIRTUAL_VECTOR_NO_RANGES
@@ -595,7 +602,11 @@ public:
     alignas(T) unsigned char storage[sizeof(T)];
     const auto tmp = reinterpret_cast<T*>(storage);
     allocator_construct(al(), tmp, std::forward<Args>(args)...);
+#if BOOST_VERSION < 109300
     dtl::scoped_destructor<VirtualAllocator> guard(al(), tmp);
+#else
+    dtl::scoped_alloc_object_destructor<VirtualAllocator, T> guard(al(), tmp);
+#endif
 
     const auto  p = data_ptr() + (pos - begin()),
                 last = data_ptr() + static_cast<difference_type>(size_);
@@ -619,7 +630,11 @@ public:
     alignas(T) unsigned char storage[sizeof(T)];
     const auto tmp = reinterpret_cast<T*>(storage);
     allocator_construct(al(), tmp, x);
+#if BOOST_VERSION < 109300
     dtl::scoped_destructor<VirtualAllocator> guard(al(), tmp);
+#else
+    dtl::scoped_alloc_object_destructor<VirtualAllocator, T> guard(al(), tmp);
+#endif
 
     return insert_impl(
       pos, size_type(0), n,
