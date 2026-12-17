@@ -984,7 +984,7 @@ private:
     else {
       const auto old_size = size_;
       const auto old_capacity = capacity();
-      if(n > capacity()) reserve(n);
+      reserve_for_insertion(n - size_);
       BOOST_TRY {
         while(size_ < n) {
           construct_(
