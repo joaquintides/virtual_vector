@@ -142,7 +142,10 @@ inline bool commit(void* p, std::size_t bytes) noexcept
   return ::VirtualAlloc(
     p, bytes, winapi::mem_commit_c, winapi::page_readwrite_c) != nullptr;
 #elif defined(BOOST_CONTAINER_VIRTUAL_ALLOCATOR_POSIX)
-  return ::mprotect(p, bytes, PROT_READ | PROT_WRITE) == 0;
+  if(::mprotect(p, bytes, PROT_READ | PROT_WRITE) == 0) return true;
+  /* rollback attempt in case mprotect failed mid-work */
+  (void)::mprotect(p, bytes, PROT_NONE);
+  return false;
 #endif
 }
 
