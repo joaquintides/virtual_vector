@@ -1083,7 +1083,7 @@ _Complexity_: Constant.
 `const_iterator begin() const noexcept;`<br/>
 `const_iterator cbegin() const noexcept;`
 
-_Returns_: An iterator to the first element of `*this` is such an element exists, the past-the-end iterator for `*this` otherwise.<br/>
+_Returns_: An iterator to the first element of `*this` if such an element exists, the past-the-end iterator for `*this` otherwise.<br/>
 _Complexity_: Constant.
 
 `iterator       end() noexcept;`<br/>
