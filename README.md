@@ -15,6 +15,7 @@ spikes associated with reallocation.
 
 * [Introduction](#introduction)
 * [Getting started](#getting-started)
+  * [Try with Compiler Explorer](#try-with-compiler-explorer)
 * [Virtual memory 101](#virtual-memory-101)
 * [Tutorial](#tutorial)
   * [Construction](#construction)
@@ -110,6 +111,19 @@ This is a header-only library, so no additional build phase is needed. C++11 or 
 The library has been verified to work with GCC 4.8, Clang 3.5 and Visual Studio 2022/MSVC 14.3 
 (and later versions of those). You can check that your environment is correctly set up by
 compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
+
+### Try with Compiler Explorer
+
+You can play with `boost::container::virtual_vector` in Compiler Explorer by selecting
+the latest Boost version available in the Libraries section and including the source code
+via these URL-extended `#include`s.
+
+```cpp
+#include <https://raw.githubusercontent.com/joaquintides/virtual_vector/develop/include/boost/container/virtual_allocator.hpp>
+#include <https://raw.githubusercontent.com/joaquintides/virtual_vector/develop/include/boost/container/virtual_vector.hpp>
+```
+
+See this [running example](https://godbolt.org/z/haGEYs1qz).
 
 ## Virtual memory 101
 
