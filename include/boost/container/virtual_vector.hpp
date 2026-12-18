@@ -15,7 +15,13 @@
 #include <boost/container/allocator_traits.hpp>
 #include <boost/container/detail/mpl.hpp>
 #include <boost/container/detail/range_utils.hpp>
+
+// TODO: CE URL-include support, remove if/when this lib is integrated
+// in Boost.Container.
+#ifndef BOOST_CONTAINER_VIRTUAL_ALLOCATOR_HPP
 #include <boost/container/virtual_allocator.hpp>
+#endif
+
 #include <boost/core/allocator_access.hpp>
 #include <boost/core/empty_value.hpp>
 #include <boost/core/no_exceptions_support.hpp>
@@ -30,7 +36,7 @@
 #include <utility>
 
 // TODO: remove if/when this lib is integrated in Boost.Container
-// (use of dtl::scoped_destructor, removed post Boost 1.93)
+// (use of dtl::scoped_destructor, removed post Boost 1.93).
 #include <boost/version.hpp>
 #if BOOST_VERSION < 109300
 #include <boost/container/detail/destroyers.hpp>
