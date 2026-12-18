@@ -15,7 +15,7 @@ spikes associated with reallocation.
 
 * [Introduction](#introduction)
 * [Getting started](#getting-started)
-  * [Try with Compiler Explorer](#try-with-compiler-explorer)
+  * [Try it in Compiler Explorer](#try-it-in-compiler-explorer)
 * [Virtual memory 101](#virtual-memory-101)
 * [Tutorial](#tutorial)
   * [Construction](#construction)
@@ -57,7 +57,7 @@ relocation of existing elements as capacity is exhausted: this cost is amortized
 the entire operation, but induces very large latency spikes; moreover, references and
 iterators to existing elements are not stable during population.
 
-By contrast, this is how dynamic growth looks like with `boost::container::virtual_vector`:
+By contrast, this is what dynamic growth looks like with `boost::container::virtual_vector`:
 
 ```cpp
 #include <boost/container/virtual_vector.hpp>
@@ -112,7 +112,7 @@ The library has been verified to work with GCC 4.8, Clang 3.5 and Visual Studio 
 (and later versions of those). You can check that your environment is correctly set up by
 compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
 
-### Try with Compiler Explorer
+### Try it in Compiler Explorer
 
 You can play with `boost::container::virtual_vector` in Compiler Explorer by selecting
 the latest Boost version available in the Libraries section and including the source code
@@ -538,8 +538,8 @@ public:
   void deallocate(pointer p, size_type n);
 
   reservation_handle reserve(size_type n);
-  pointer data(reservation_handle h) const;
-  size_type size(reservation_handle h) const;
+  pointer data(const reservation_handle& h) const;
+  size_type size(const reservation_handle& h) const;
   reservation_handle resize(reservation_handle h, size_type n, size_type m);
   void release(reservation_handle h, size_type n);
 
@@ -1083,7 +1083,7 @@ _Complexity_: Constant.
 `const_iterator begin() const noexcept;`<br/>
 `const_iterator cbegin() const noexcept;`
 
-_Returns_: An iterator to the first element of `*this` is such element exists, the past-the-end iterator for `*this` otherwise.<br/>
+_Returns_: An iterator to the first element of `*this` is such an element exists, the past-the-end iterator for `*this` otherwise.<br/>
 _Complexity_: Constant.
 
 `iterator       end() noexcept;`<br/>
