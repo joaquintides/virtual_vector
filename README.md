@@ -231,6 +231,17 @@ releasing the virtual address reservation.
 * `shrink_to_fit` is `noexcept` and reduces the capacity (if possible) without any extra allocation.
 In fact, `v.shrink_to_fit()` is entirely equivalent to calling `v.reserve(v.size())`.
 
+As the default virtual allocator works internally with whole virtual memory pages, the minimum
+non-zero capacity of a `virtual_vector` may be higher than you might expect:
+
+```cpp
+boost::container::virtual_vector<int> v{10'000'000'000};
+v.push_back(0);
+std::cout << v.capacity() << "\n"; // 1024 elements (4 KiB) in this environment
+```
+Take this into account when dealing with `virtual_vector`s with very few elements
+(a scenario for which this container is not optimized).
+
 ### How to choose the maximum capacity
 
 A basic rule of thumb is: put the maximum capacity above, but not way above,
