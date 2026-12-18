@@ -116,7 +116,7 @@ compiling and running [`example/quick_start.cpp`](example/quick_start.cpp).
 
 You can play with `boost::container::virtual_vector` in Compiler Explorer by selecting
 the latest Boost version available in the Libraries section and including the source code
-via these URL-extended `#include`s.
+via these URL-based `#include`s.
 
 ```cpp
 #include <https://raw.githubusercontent.com/joaquintides/virtual_vector/develop/include/boost/container/virtual_allocator.hpp>
